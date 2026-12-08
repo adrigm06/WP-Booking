@@ -355,7 +355,7 @@ msgstr "Reservas totales"
 #: includes/admin/views/metrics.php:118
 #, php-format
 msgid "%s pending"
-msgstr "%s pendientes"
+msgstr "Pendientes: %s"
 
 #: includes/admin/views/metrics.php:126
 #: includes/admin/views/metrics.php:183
@@ -367,7 +367,7 @@ msgstr "Ingresos"
 #: includes/admin/views/metrics.php:134
 #, php-format
 msgid "%s completed"
-msgstr "%s completadas"
+msgstr "Completadas: %s"
 
 #: includes/admin/views/metrics.php:142
 msgid "No-show rate"
@@ -377,7 +377,7 @@ msgstr "Tasa de no presentados"
 #: includes/admin/views/metrics.php:150
 #, php-format
 msgid "%s no-shows"
-msgstr "%s no presentados"
+msgstr "No presentados: %s"
 
 #: includes/admin/views/metrics.php:158
 msgid "Cancellation rate"
@@ -387,7 +387,7 @@ msgstr "Tasa de cancelaciones"
 #: includes/admin/views/metrics.php:166
 #, php-format
 msgid "%s cancelled"
-msgstr "%s canceladas"
+msgstr "Canceladas: %s"
 
 #: includes/admin/views/metrics.php:175
 msgid "By resource"
