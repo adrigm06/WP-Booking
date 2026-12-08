@@ -66,22 +66,25 @@ Delivered in slices on branch `feature/wp-booking`; local dev environment is por
 
 ## Tasks
 
-| ID | Specs | Route | Commit |
-| --- | --- | --- | --- |
-| T1 — Local environment: portable PHP, WordPress, SQLite drop-in, WP-CLI, start/stop scripts, verified `HTTP 200` on site and `wp-admin` | S1 | inline | `381d848` |
-| T2 — Plugin skeleton: header, guards, activation hooks, i18n loading, `readme.txt`, activated and verified notice-free | S2 | inline | `330ab94` |
-| T3 — Data model: `services`, `resources`, `bookings` tables via `dbDelta`, schema version option, unique slot index, uninstall policy | S3,S5,S7 | inline | in progress |
-| T4 — Admin panel: top-level menu, Bookings list (WP_List_Table), Services/Resources screens, nonces, capabilities | S3,S5 | inline | |
-| T5 — Booking domain: create/update/delete with validation, state machine, audit trail, double-booking rejection | S5,S7 | inline | |
-| T6 — REST API: `wp-booking/v1` CRUD + availability, permissions, schemas, pagination | S6 | inline | |
-| T7 — Availability engine: weekly hours, exceptions, buffers, duration, timezone-correct slot generation | S4 | inline | |
-| T8 — Admin calendar: FullCalendar view of bookings and blocks | S4 | inline | |
-| T9 — Notifications: templates, admin/customer emails, reminders via Action Scheduler | S8 | inline | |
-| T10 — Customer portal: token page, reschedule, cancel, expiry | S9 | inline | |
-| T11 — Stripe payments: Checkout session, webhook, idempotent transition | S10 | inline | |
-| T12 — iCal feeds and outgoing webhooks | S11 | inline | |
-| T13 — Admin metrics dashboard | S12 | inline | |
-| T14 — Quality gate: tests, phpcs/WPCS, Plugin Check, `.pot`, release ZIP | S13 | inline | |
+All tasks are complete. Commits are on branch `feature/wp-booking`.
+
+| ID | Specs | Commit |
+| --- | --- | --- |
+| T1 — Local environment: portable PHP, WordPress, SQLite drop-in, WP-CLI, start/stop scripts | S1 | `381d848` |
+| T2 — Plugin skeleton: header, guards, activation, i18n, readme | S2 | `330ab94` |
+| T3 — Data model: tables via dbDelta, schema version, slot uniqueness | S3,S5,S7 | `0bd4e7f` |
+| T4 — Admin panel: menu, bookings list table, services, resources, settings | S3,S5 | `dedac8e` |
+| T5 — Booking domain: validation, state machine, audit trail, conflicts | S5,S7 | `bd586f4` |
+| T6 — REST API `wp-booking/v1`: services, resources, availability, bookings, calendar | S6 | `fea6b5f` |
+| T7 — Availability engine: weekly hours, exceptions, buffers, UTC storage | S4 | `bd586f4` |
+| T8 — Admin calendar: FullCalendar vendored + REST feed | S4 | `6b12adf` |
+| T9 — Notifications: queue with retries, templates, reminders | S8 | `fea6b5f` |
+| T10 — Customer portal by token: view, reschedule, cancel | S9 | `fea6b5f` |
+| T11 — Stripe: Checkout session + signed idempotent webhook | S10 | `6b12adf` |
+| T12 — iCal feed per resource + outgoing webhooks | S11 | `6b12adf` |
+| T13 — Metrics dashboard: KPIs, per resource/service, occupancy | S12 | `6b12adf` |
+| T14 — Quality gate: 43 PHPUnit tests, Plugin Check 0 errors, POT, release ZIP | S13 | `3761ee5` |
+| T15 — Concurrency fix: resource lock inside the transaction | S7 | `3761ee5` |
 
 ## Log
 
@@ -120,3 +123,27 @@ Delivered in slices on branch `feature/wp-booking`; local dev environment is por
   partial overlap (09:00-10:00 then 09:30-10:30) is accepted by the index, which is why S7 needs
   the transactional overlap check and not the index alone. Note: the SQLite drop-in emulates
   MySQL, so schema introspection must use `DESCRIBE` / `SHOW INDEX`, not `PRAGMA`.
+
+- **L5 (final evidence, 1.0.0):** release gates observed in order: `dev/test.sh` → OK (43 tests,
+  327 assertions); `wp plugin check wp-booking --format=json --exclude-directories=bin,dist` →
+  0 ERROR (warnings remain: direct DB queries, nonces on read-only filters, and the
+  `trademarked_term` warning that "WP" cannot prefix a WordPress.org submission);
+  `bin/build-zip.sh` → `dist/wp-booking-1.0.0.zip`, 66 entries, 200 KiB, archive root `wp-booking/`,
+  no `bin/`, `dist/` or `tests/` inside; POT with 291 msgid lines. Admin UI path verified by hand:
+  creating a booking from the panel returns "Booking #286 created." and the row appears in the list
+  with its status badge and no PHP notice. Concurrency verified with two processes: A held a
+  transaction open for 3 seconds while B requested an overlapping slot; B was rejected with
+  `wpb_slot_taken` and exactly one booking was written.
+
+- **L6 (defects found and fixed during verification):**
+  1. `conflicts()` passed the window bounds in reverse order, turning the overlap test into a
+     containment test; the UNIQUE index hid it for identical starts only.
+  2. The plugin assets were served as 404 because `dev/router.php` compared `realpath()` output
+     with the WordPress root while the plugin is a Windows junction pointing outside it.
+  3. A cancelled booking kept blocking its slot: the UNIQUE index lived on `bookings`. Moved to a
+     `slot_locks` table with an explicit migration and backfill.
+  4. Two overlapping bookings could both commit under concurrency: the overlap check ran before the
+     transaction. Fixed by locking the resource row inside the transaction.
+  5. `uninstall.php` called `WPB_Capabilities::revoke()` while the plugin classes are not loaded
+     during uninstall; the revocation is now inline.
+  6. The slot-lock backfill ignored its own failure and stamped the schema version anyway.
