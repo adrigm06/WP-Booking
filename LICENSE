@@ -1,0 +1,28 @@
+WP Booking
+Copyright (C) 2026 WP Booking
+
+This plugin is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, either version 2 of the
+License, or (at your option) any later version.
+
+This plugin is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with this plugin. If not,
+see <https://www.gnu.org/licenses/gpl-2.0.html>.
+
+The full text of the GNU General Public License version 2, which is the canonical license text,
+is available at:
+
+    https://www.gnu.org/licenses/gpl-2.0.html
+
+--------------------------------------------------------------------------
+Bundled third-party code
+
+    assets/vendor/fullcalendar/    FullCalendar
+                                   MIT License, Copyright (c) 2021 Adam Shaw
+
+FullCalendar is distributed under its own MIT license. A copy of that license ships alongside the
+bundle in assets/vendor/fullcalendar/LICENSE.md.
+--------------------------------------------------------------------------
