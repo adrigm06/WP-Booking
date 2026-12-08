@@ -53,6 +53,9 @@ final class WPB_Plugin {
 		( new WPB_Notifier() )->register();
 		( new WPB_Reminders() )->register();
 		( new WPB_Portal() )->register();
+		( new WPB_Stripe() )->register();
+		( new WPB_iCal() )->register();
+		( new WPB_Webhook() )->register();
 	}
 
 	/**

@@ -42,6 +42,11 @@ final class WPB_Admin {
 	const SLUG_SETTINGS = 'wpb-settings';
 
 	/**
+	 * Metrics dashboard slug.
+	 */
+	const SLUG_METRICS = 'wpb-metrics';
+
+	/**
 	 * Register admin hooks.
 	 *
 	 * @return void
@@ -50,6 +55,7 @@ final class WPB_Admin {
 		add_action( 'admin_menu', array( $this, 'register_menu' ) );
 		add_action( 'admin_post_wpb_save_settings', array( $this, 'handle_save_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
+		add_action( 'admin_enqueue_scripts', array( 'WPB_Calendar', 'enqueue' ) );
 	}
 
 	/**
@@ -77,6 +83,15 @@ final class WPB_Admin {
 			$capability,
 			self::SLUG_BOOKINGS,
 			array( $this, 'render_bookings' )
+		);
+
+		add_submenu_page(
+			self::SLUG_BOOKINGS,
+			__( 'Dashboard', 'wp-booking' ),
+			__( 'Dashboard', 'wp-booking' ),
+			$capability,
+			self::SLUG_METRICS,
+			array( $this, 'render_metrics' )
 		);
 
 		add_submenu_page(
@@ -147,6 +162,19 @@ final class WPB_Admin {
 		$table->prepare_items();
 
 		require WPB_PATH . 'includes/admin/views/bookings.php';
+	}
+
+	/**
+	 * Metrics dashboard.
+	 *
+	 * @return void
+	 */
+	public function render_metrics() {
+		$this->guard();
+
+		$metrics = new WPB_Metrics();
+
+		require WPB_PATH . 'includes/admin/views/metrics.php';
 	}
 
 	/**
