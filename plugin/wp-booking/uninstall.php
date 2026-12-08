@@ -17,6 +17,10 @@ global $wpdb;
 $options = array(
 	'wpb_general_settings',
 	'wpb_db_version',
+	'wpb_rewrite_version',
+	'wpb_slot_lock_error',
+	'wpb_webhook_url',
+	'wpb_webhook_last_error',
 );
 
 foreach ( $options as $option_name ) {

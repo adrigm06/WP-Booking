@@ -21,6 +21,8 @@ $wpb_banners = array(
 	'rescheduled'       => array( 'ok', __( 'Your booking has been rescheduled.', 'wp-booking' ) ),
 	'cancelled'         => array( 'ok', __( 'Your booking has been cancelled.', 'wp-booking' ) ),
 	'cancel-failed'     => array( 'error', __( 'The booking could not be cancelled. Please try again.', 'wp-booking' ) ),
+	'pay-failed'        => array( 'error', __( 'The payment could not be started. Please try again.', 'wp-booking' ) ),
+	'paid'              => array( 'ok', __( 'Payment received. Your booking is confirmed.', 'wp-booking' ) ),
 	'reschedule-failed' => array( 'error', __( 'The booking could not be rescheduled. Please choose another time.', 'wp-booking' ) ),
 );
 
@@ -58,6 +60,36 @@ $wpb_when      = $not_found ? '' : WPB_Datetime::to_local( $booking['start_at'] 
 			</dl>
 
 			<?php if ( $wpb_can_edit ) : ?>
+				<?php
+				$wpb_stripe  = new WPB_Stripe();
+				$wpb_payable = $wpb_stripe->is_enabled()
+					&& (int) $booking['amount_cents'] > 0
+					&& 'paid' !== $booking['payment_status'];
+				?>
+
+				<?php if ( $wpb_payable ) : ?>
+					<h2><?php esc_html_e( 'Payment', 'wp-booking' ); ?></h2>
+					<form class="wpb-portal__form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+						<input type="hidden" name="action" value="<?php echo esc_attr( WPB_Portal::ACTION ); ?>" />
+						<input type="hidden" name="wpb_portal_token" value="<?php echo esc_attr( $token ); ?>" />
+						<?php wp_nonce_field( 'wpb_portal_pay_' . $token ); ?>
+
+						<p class="wpb-portal__amount">
+							<?php
+							printf(
+								/* translators: %s: amount to pay. */
+								esc_html__( 'Amount due: %s', 'wp-booking' ),
+								esc_html( WPB_Settings::format_amount( $booking['amount_cents'] ) )
+							);
+							?>
+						</p>
+
+						<button class="wpb-portal__button" type="submit" name="wpb_portal_pay" value="1">
+							<?php esc_html_e( 'Pay now', 'wp-booking' ); ?>
+						</button>
+					</form>
+				<?php endif; ?>
+
 				<h2><?php esc_html_e( 'Reschedule', 'wp-booking' ); ?></h2>
 				<form class="wpb-portal__form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<input type="hidden" name="action" value="<?php echo esc_attr( WPB_Portal::ACTION ); ?>" />

@@ -96,6 +96,30 @@ $wpb_booking = $wpb_view_id ? ( new WPB_Booking_Repository() )->find( $wpb_view_
 
 			<?php if ( $wpb_allowed ) : ?>
 				<p class="wpb-actions">
+					<?php if ( ( new WPB_Stripe() )->is_enabled() && (int) $wpb_booking['amount_cents'] > 0 && 'paid' !== $wpb_booking['payment_status'] ) : ?>
+						<a class="button button-primary" href="<?php
+							echo esc_url(
+								wp_nonce_url(
+									add_query_arg(
+										array(
+											'action' => 'wpb_start_payment',
+											'id'     => (int) $wpb_booking['id'],
+										),
+										admin_url( 'admin-post.php' )
+									),
+									'wpb_start_payment_' . (int) $wpb_booking['id']
+								)
+							);
+						?>">
+							<?php
+							printf(
+								/* translators: %s: amount. */
+								esc_html__( 'Charge %s', 'wp-booking' ),
+								esc_html( WPB_Settings::format_amount( $wpb_booking['amount_cents'] ) )
+							);
+							?>
+						</a>
+					<?php endif; ?>
 					<?php foreach ( $wpb_allowed as $wpb_target ) : ?>
 						<?php
 						$wpb_url = wp_nonce_url(

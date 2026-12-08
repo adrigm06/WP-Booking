@@ -4,7 +4,7 @@ Tags: booking, appointments, reservations, calendar, rest-api
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,6 +90,11 @@ No. The confirmation email carries a link to the customer portal with an unguess
 Anyone holding that link can view, reschedule or cancel exactly that one booking.
 
 == Changelog ==
+
+= 1.1.0 =
+* Payment entry points in the UI: "Pay now" in the customer portal and "Charge" in the booking detail.
+* Spanish (es_ES) translation shipped as .po/.mo.
+* Fixed the rewrite flush on activation, which left the portal and iCal URLs answering 404 until the next flush.
 
 = 1.0.0 =
 * Custom admin panel: Dashboard, Bookings, Calendar, Services, Resources and Settings screens, capability-gated and nonce-protected.

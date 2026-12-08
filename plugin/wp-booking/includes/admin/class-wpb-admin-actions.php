@@ -34,6 +34,7 @@ final class WPB_Admin_Actions {
 			'wpb_delete_booking' => 'delete_booking',
 			'wpb_save_schedule'  => 'save_schedule',
 			'wpb_save_exception' => 'save_exception',
+			'wpb_start_payment'  => 'start_payment',
 		);
 
 		foreach ( $actions as $hook => $method ) {
@@ -312,6 +313,35 @@ final class WPB_Admin_Actions {
 			is_wp_error( $result ) ? 'error' : 'updated',
 			is_wp_error( $result ) ? $result->get_error_message() : __( 'Exception saved.', 'wp-booking' )
 		);
+	}
+
+	/**
+	 * Send an admin to the payment page of a booking.
+	 *
+	 * The same Stripe session the customer would get from the portal: this is the "charge it now"
+	 * entry point for the reception desk.
+	 *
+	 * @return void
+	 */
+	public function start_payment() {
+		$this->guard();
+
+		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
+
+		check_admin_referer( 'wpb_start_payment_' . $id );
+
+		$session = ( new WPB_Stripe() )->create_checkout_session( $id );
+
+		if ( is_wp_error( $session ) || empty( $session['url'] ) ) {
+			$this->redirect(
+				WPB_Admin::SLUG_BOOKINGS,
+				'error',
+				is_wp_error( $session ) ? $session->get_error_message() : __( 'The payment could not be started.', 'wp-booking' )
+			);
+		}
+
+		wp_redirect( esc_url_raw( $session['url'] ) ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- external payment provider.
+		exit;
 	}
 
 	/**

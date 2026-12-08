@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T13:51:01+00:00\n"
+"POT-Creation-Date: 2026-12-08T15:06:46+00:00\n"
 "Project-Id-Version: WP Booking 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-booking\n"
 "X-Domain: wp-booking\n"
@@ -29,65 +29,69 @@ msgstr ""
 msgid "Appointment and booking management for businesses: custom admin panel, availability calendar, booking CRUD, own REST API and automatic notifications."
 msgstr ""
 
-#: includes/admin/class-wpb-admin-actions.php:72
+#: includes/admin/class-wpb-admin-actions.php:73
 msgid "Service saved."
 msgstr ""
 
-#: includes/admin/class-wpb-admin-actions.php:92
+#: includes/admin/class-wpb-admin-actions.php:93
 msgid "Service deleted."
 msgstr ""
 
-#: includes/admin/class-wpb-admin-actions.php:92
+#: includes/admin/class-wpb-admin-actions.php:93
 msgid "Could not delete the service."
 msgstr ""
 
-#: includes/admin/class-wpb-admin-actions.php:129
+#: includes/admin/class-wpb-admin-actions.php:130
 msgid "Resource saved."
 msgstr ""
 
 #. translators: %d: number of bookings.
-#: includes/admin/class-wpb-admin-actions.php:153
+#: includes/admin/class-wpb-admin-actions.php:154
 #, php-format
 msgid "This resource still has %d booking and cannot be deleted."
 msgid_plural "This resource still has %d bookings and cannot be deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-wpb-admin-actions.php:164
+#: includes/admin/class-wpb-admin-actions.php:165
 msgid "Resource deleted."
 msgstr ""
 
-#: includes/admin/class-wpb-admin-actions.php:164
+#: includes/admin/class-wpb-admin-actions.php:165
 msgid "Could not delete the resource."
 msgstr ""
 
 #. translators: %d: booking id.
-#: includes/admin/class-wpb-admin-actions.php:190
+#: includes/admin/class-wpb-admin-actions.php:191
 #, php-format
 msgid "Booking #%d created."
 msgstr ""
 
-#: includes/admin/class-wpb-admin-actions.php:215
+#: includes/admin/class-wpb-admin-actions.php:216
 msgid "Booking updated."
 msgstr ""
 
-#: includes/admin/class-wpb-admin-actions.php:235
+#: includes/admin/class-wpb-admin-actions.php:236
 msgid "Booking deleted."
 msgstr ""
 
-#: includes/admin/class-wpb-admin-actions.php:235
+#: includes/admin/class-wpb-admin-actions.php:236
 msgid "Could not delete the booking."
 msgstr ""
 
-#: includes/admin/class-wpb-admin-actions.php:279
+#: includes/admin/class-wpb-admin-actions.php:280
 msgid "Weekly hours saved."
 msgstr ""
 
-#: includes/admin/class-wpb-admin-actions.php:313
+#: includes/admin/class-wpb-admin-actions.php:314
 msgid "Exception saved."
 msgstr ""
 
-#: includes/admin/class-wpb-admin-actions.php:324
+#: includes/admin/class-wpb-admin-actions.php:339
+msgid "The payment could not be started."
+msgstr ""
+
+#: includes/admin/class-wpb-admin-actions.php:354
 #: includes/admin/class-wpb-admin.php:258
 msgid "You do not have permission to do that."
 msgstr ""
@@ -140,29 +144,29 @@ msgstr ""
 
 #: includes/admin/class-wpb-bookings-list-table.php:53
 #: includes/admin/views/bookings.php:49
-#: includes/admin/views/bookings.php:223
+#: includes/admin/views/bookings.php:247
 msgid "Customer"
 msgstr ""
 
 #: includes/admin/class-wpb-bookings-list-table.php:54
-#: includes/admin/views/bookings.php:177
+#: includes/admin/views/bookings.php:201
 #: includes/admin/views/metrics.php:221
 #: includes/class-wpb-mailer.php:208
-#: includes/views/portal/portal.php:47
+#: includes/views/portal/portal.php:49
 msgid "Service"
 msgstr ""
 
 #: includes/admin/class-wpb-bookings-list-table.php:55
-#: includes/admin/views/bookings.php:198
+#: includes/admin/views/bookings.php:222
 #: includes/admin/views/calendar.php:31
 #: includes/admin/views/metrics.php:180
 #: includes/class-wpb-mailer.php:212
-#: includes/views/portal/portal.php:50
+#: includes/views/portal/portal.php:52
 msgid "Resource"
 msgstr ""
 
 #: includes/admin/class-wpb-bookings-list-table.php:56
-#: includes/admin/views/bookings.php:208
+#: includes/admin/views/bookings.php:232
 msgid "Starts"
 msgstr ""
 
@@ -173,13 +177,13 @@ msgstr ""
 
 #: includes/admin/class-wpb-bookings-list-table.php:58
 #: includes/admin/views/bookings.php:74
-#: includes/admin/views/bookings.php:235
+#: includes/admin/views/bookings.php:259
 #: includes/admin/views/resources.php:38
 #: includes/admin/views/resources.php:145
 #: includes/admin/views/services.php:34
 #: includes/admin/views/services.php:141
 #: includes/class-wpb-mailer.php:221
-#: includes/views/portal/portal.php:56
+#: includes/views/portal/portal.php:58
 msgid "Status"
 msgstr ""
 
@@ -259,57 +263,63 @@ msgid "When"
 msgstr ""
 
 #: includes/admin/views/bookings.php:86
-#: includes/admin/views/bookings.php:247
+#: includes/admin/views/bookings.php:271
 msgid "Notes"
 msgstr ""
 
-#. translators: %s: target status label.
+#. translators: %s: amount.
 #: includes/admin/views/bookings.php:117
+#, php-format
+msgid "Charge %s"
+msgstr ""
+
+#. translators: %s: target status label.
+#: includes/admin/views/bookings.php:141
 #, php-format
 msgid "Mark as %s"
 msgstr ""
 
-#: includes/admin/views/bookings.php:127
+#: includes/admin/views/bookings.php:151
 msgid "History"
 msgstr ""
 
-#: includes/admin/views/bookings.php:141
+#: includes/admin/views/bookings.php:165
 msgid "← Back to all bookings"
 msgstr ""
 
-#: includes/admin/views/bookings.php:157
+#: includes/admin/views/bookings.php:181
 msgid "Delete booking"
 msgstr ""
 
-#: includes/admin/views/bookings.php:164
+#: includes/admin/views/bookings.php:188
 msgid "Add a booking"
 msgstr ""
 
-#: includes/admin/views/bookings.php:168
+#: includes/admin/views/bookings.php:192
 msgid "Create at least one service and one resource before adding bookings."
 msgstr ""
 
 #. translators: %s: timezone name.
-#: includes/admin/views/bookings.php:215
+#: includes/admin/views/bookings.php:239
 #, php-format
 msgid "Time zone: %s"
 msgstr ""
 
-#: includes/admin/views/bookings.php:227
+#: includes/admin/views/bookings.php:251
 #: includes/admin/views/resources.php:36
 #: includes/admin/views/resources.php:116
 msgid "Email"
 msgstr ""
 
-#: includes/admin/views/bookings.php:231
+#: includes/admin/views/bookings.php:255
 msgid "Phone"
 msgstr ""
 
-#: includes/admin/views/bookings.php:252
+#: includes/admin/views/bookings.php:276
 msgid "Create booking"
 msgstr ""
 
-#: includes/admin/views/bookings.php:260
+#: includes/admin/views/bookings.php:284
 msgid "Search bookings"
 msgstr ""
 
@@ -876,7 +886,7 @@ msgid "Appointment reminder"
 msgstr ""
 
 #: includes/class-wpb-mailer.php:216
-#: includes/views/portal/portal.php:53
+#: includes/views/portal/portal.php:55
 msgid "Date and time"
 msgstr ""
 
@@ -1305,35 +1315,57 @@ msgid "The booking could not be cancelled. Please try again."
 msgstr ""
 
 #: includes/views/portal/portal.php:24
+msgid "The payment could not be started. Please try again."
+msgstr ""
+
+#: includes/views/portal/portal.php:25
+msgid "Payment received. Your booking is confirmed."
+msgstr ""
+
+#: includes/views/portal/portal.php:26
 msgid "The booking could not be rescheduled. Please choose another time."
 msgstr ""
 
-#: includes/views/portal/portal.php:35
+#: includes/views/portal/portal.php:37
 msgid "Manage your booking"
 msgstr ""
 
-#: includes/views/portal/portal.php:44
+#: includes/views/portal/portal.php:46
 msgid "This booking does not exist or is no longer available. If you need help, please contact the business."
 msgstr ""
 
-#: includes/views/portal/portal.php:61
-#: includes/views/portal/portal.php:69
+#: includes/views/portal/portal.php:71
+msgid "Payment"
+msgstr ""
+
+#. translators: %s: amount to pay.
+#: includes/views/portal/portal.php:81
+#, php-format
+msgid "Amount due: %s"
+msgstr ""
+
+#: includes/views/portal/portal.php:88
+msgid "Pay now"
+msgstr ""
+
+#: includes/views/portal/portal.php:93
+#: includes/views/portal/portal.php:101
 msgid "Reschedule"
 msgstr ""
 
-#: includes/views/portal/portal.php:67
+#: includes/views/portal/portal.php:99
 msgid "New date and time"
 msgstr ""
 
-#: includes/views/portal/portal.php:72
+#: includes/views/portal/portal.php:104
 msgid "Cancel"
 msgstr ""
 
-#: includes/views/portal/portal.php:78
+#: includes/views/portal/portal.php:110
 msgid "Cancel this booking"
 msgstr ""
 
-#: includes/views/portal/portal.php:81
+#: includes/views/portal/portal.php:113
 msgid "This booking can no longer be changed. Please contact the business if you need help."
 msgstr ""
 

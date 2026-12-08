@@ -42,8 +42,12 @@ final class WPB_Activator {
 		WPB_Schema::install();
 		WPB_Capabilities::grant();
 
-		// Rewrite rules are registered on init, which has not run yet at activation time.
-		flush_rewrite_rules();
+		/*
+		 * No rewrite flush here: at activation the init hook has already fired, so the rules this
+		 * plugin adds on init are not registered yet and flushing would store a rule set without
+		 * them. WPB_Plugin flushes once on wp_loaded instead.
+		 */
+		delete_option( 'wpb_rewrite_version' );
 	}
 
 	/**
@@ -55,6 +59,7 @@ final class WPB_Activator {
 	 * @return void
 	 */
 	public static function deactivate() {
+		delete_option( 'wpb_rewrite_version' );
 		flush_rewrite_rules();
 	}
 }

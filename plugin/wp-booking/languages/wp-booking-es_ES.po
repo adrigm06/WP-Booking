@@ -1,0 +1,1378 @@
+# Copyright (C) 2026 WP Booking
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-08T13:51:01+00:00\n"
+"POT-Creation-Date: 2026-12-08T13:51:01+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: WP Booking 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-booking\n"
+"X-Domain: wp-booking\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#. Author of the plugin
+#: wp-booking.php:3
+#: wp-booking.php:8
+#: includes/admin/class-wpb-admin.php:70
+#: includes/admin/class-wpb-admin.php:71
+#: includes/admin/views/metrics.php:81
+msgid "WP Booking"
+msgstr "WP Booking"
+
+#. Description of the plugin
+#: wp-booking.php:4
+msgid "Appointment and booking management for businesses: custom admin panel, availability calendar, booking CRUD, own REST API and automatic notifications."
+msgstr "Gestión de citas y reservas para negocios: panel de administración personalizado, calendario de disponibilidad, CRUD de reservas, API REST propia y notificaciones automáticas."
+
+#: includes/admin/class-wpb-admin-actions.php:72
+msgid "Service saved."
+msgstr "Servicio guardado."
+
+#: includes/admin/class-wpb-admin-actions.php:92
+msgid "Service deleted."
+msgstr "Servicio eliminado."
+
+#: includes/admin/class-wpb-admin-actions.php:92
+msgid "Could not delete the service."
+msgstr "No se pudo eliminar el servicio."
+
+#: includes/admin/class-wpb-admin-actions.php:129
+msgid "Resource saved."
+msgstr "Recurso guardado."
+
+#. translators: %d: number of bookings.
+#: includes/admin/class-wpb-admin-actions.php:153
+#, php-format
+msgid "This resource still has %d booking and cannot be deleted."
+msgid_plural "This resource still has %d bookings and cannot be deleted."
+msgstr[0] "Este recurso aún tiene %d reserva y no se puede eliminar."
+msgstr[1] "Este recurso aún tiene %d reservas y no se puede eliminar."
+
+#: includes/admin/class-wpb-admin-actions.php:164
+msgid "Resource deleted."
+msgstr "Recurso eliminado."
+
+#: includes/admin/class-wpb-admin-actions.php:164
+msgid "Could not delete the resource."
+msgstr "No se pudo eliminar el recurso."
+
+#. translators: %d: booking id.
+#: includes/admin/class-wpb-admin-actions.php:190
+#, php-format
+msgid "Booking #%d created."
+msgstr "Reserva #%d creada."
+
+#: includes/admin/class-wpb-admin-actions.php:215
+msgid "Booking updated."
+msgstr "Reserva actualizada."
+
+#: includes/admin/class-wpb-admin-actions.php:235
+msgid "Booking deleted."
+msgstr "Reserva eliminada."
+
+#: includes/admin/class-wpb-admin-actions.php:235
+msgid "Could not delete the booking."
+msgstr "No se pudo eliminar la reserva."
+
+#: includes/admin/class-wpb-admin-actions.php:279
+msgid "Weekly hours saved."
+msgstr "Horario semanal guardado."
+
+#: includes/admin/class-wpb-admin-actions.php:313
+msgid "Exception saved."
+msgstr "Excepción guardada."
+
+#: includes/admin/class-wpb-admin-actions.php:324
+#: includes/admin/class-wpb-admin.php:258
+msgid "You do not have permission to do that."
+msgstr "No tienes permiso para hacer eso."
+
+#: includes/admin/class-wpb-admin.php:81
+#: includes/admin/class-wpb-admin.php:82
+#: includes/admin/views/bookings.php:21
+#: includes/admin/views/metrics.php:181
+#: includes/admin/views/metrics.php:222
+msgid "Bookings"
+msgstr "Reservas"
+
+#: includes/admin/class-wpb-admin.php:90
+#: includes/admin/class-wpb-admin.php:91
+msgid "Dashboard"
+msgstr "Panel"
+
+#: includes/admin/class-wpb-admin.php:99
+#: includes/admin/class-wpb-admin.php:100
+#: includes/admin/views/calendar.php:24
+msgid "Calendar"
+msgstr "Calendario"
+
+#: includes/admin/class-wpb-admin.php:108
+#: includes/admin/class-wpb-admin.php:109
+#: includes/admin/views/services.php:18
+msgid "Services"
+msgstr "Servicios"
+
+#: includes/admin/class-wpb-admin.php:117
+#: includes/admin/class-wpb-admin.php:118
+#: includes/admin/views/resources.php:23
+msgid "Resources"
+msgstr "Recursos"
+
+#: includes/admin/class-wpb-admin.php:126
+#: includes/admin/class-wpb-admin.php:127
+#: includes/admin/views/settings.php:18
+msgid "Settings"
+msgstr "Ajustes"
+
+#: includes/admin/class-wpb-admin.php:243
+#: includes/admin/class-wpb-admin.php:287
+msgid "You do not have permission to access this page."
+msgstr "No tienes permiso para acceder a esta página."
+
+#: includes/admin/class-wpb-admin.php:272
+msgid "Settings saved."
+msgstr "Ajustes guardados."
+
+#: includes/admin/class-wpb-bookings-list-table.php:53
+#: includes/admin/views/bookings.php:49
+#: includes/admin/views/bookings.php:223
+msgid "Customer"
+msgstr "Cliente"
+
+#: includes/admin/class-wpb-bookings-list-table.php:54
+#: includes/admin/views/bookings.php:177
+#: includes/admin/views/metrics.php:221
+#: includes/class-wpb-mailer.php:208
+#: includes/views/portal/portal.php:47
+msgid "Service"
+msgstr "Servicio"
+
+#: includes/admin/class-wpb-bookings-list-table.php:55
+#: includes/admin/views/bookings.php:198
+#: includes/admin/views/calendar.php:31
+#: includes/admin/views/metrics.php:180
+#: includes/class-wpb-mailer.php:212
+#: includes/views/portal/portal.php:50
+msgid "Resource"
+msgstr "Recurso"
+
+#: includes/admin/class-wpb-bookings-list-table.php:56
+#: includes/admin/views/bookings.php:208
+msgid "Starts"
+msgstr "Inicio"
+
+#: includes/admin/class-wpb-bookings-list-table.php:57
+#: includes/admin/views/services.php:31
+msgid "Duration"
+msgstr "Duración"
+
+#: includes/admin/class-wpb-bookings-list-table.php:58
+#: includes/admin/views/bookings.php:74
+#: includes/admin/views/bookings.php:235
+#: includes/admin/views/resources.php:38
+#: includes/admin/views/resources.php:145
+#: includes/admin/views/services.php:34
+#: includes/admin/views/services.php:141
+#: includes/class-wpb-mailer.php:221
+#: includes/views/portal/portal.php:56
+msgid "Status"
+msgstr "Estado"
+
+#: includes/admin/class-wpb-bookings-list-table.php:59
+#: includes/admin/views/bookings.php:82
+msgid "Amount"
+msgstr "Importe"
+
+#: includes/admin/class-wpb-bookings-list-table.php:102
+msgid "View"
+msgstr "Ver"
+
+#: includes/admin/class-wpb-bookings-list-table.php:153
+#: includes/admin/class-wpb-bookings-list-table.php:163
+#: includes/admin/views/metrics.php:200
+#: includes/admin/views/metrics.php:239
+#: includes/admin/views/metrics.php:317
+#: includes/admin/views/metrics.php:325
+msgid "(deleted)"
+msgstr "(eliminado)"
+
+#: includes/admin/class-wpb-bookings-list-table.php:227
+msgid "No bookings yet."
+msgstr "Todavía no hay reservas."
+
+#: includes/admin/class-wpb-bookings-list-table.php:282
+msgid "Filter by status"
+msgstr "Filtrar por estado"
+
+#: includes/admin/class-wpb-bookings-list-table.php:284
+msgid "All statuses"
+msgstr "Todos los estados"
+
+#: includes/admin/class-wpb-bookings-list-table.php:296
+#: includes/admin/views/calendar.php:40
+msgid "Filter"
+msgstr "Filtrar"
+
+#: includes/admin/class-wpb-calendar.php:79
+msgid "Today"
+msgstr "Hoy"
+
+#: includes/admin/class-wpb-calendar.php:80
+msgid "Month"
+msgstr "Mes"
+
+#: includes/admin/class-wpb-calendar.php:81
+msgid "Week"
+msgstr "Semana"
+
+#: includes/admin/class-wpb-calendar.php:82
+msgid "Day"
+msgstr "Día"
+
+#: includes/admin/class-wpb-calendar.php:83
+msgid "The calendar could not load the appointments."
+msgstr "El calendario no pudo cargar las citas."
+
+#: includes/admin/views/bookings.php:31
+#: includes/domain/class-wpb-booking-service.php:54
+msgid "Pending"
+msgstr "Pendiente"
+
+#: includes/admin/views/bookings.php:32
+#: includes/domain/class-wpb-booking-service.php:55
+msgid "Confirmed"
+msgstr "Confirmada"
+
+#. translators: %d: booking id.
+#: includes/admin/views/bookings.php:40
+#, php-format
+msgid "Booking #%d"
+msgstr "Reserva #%d"
+
+#: includes/admin/views/bookings.php:59
+msgid "When"
+msgstr "Cuándo"
+
+#: includes/admin/views/bookings.php:86
+#: includes/admin/views/bookings.php:247
+msgid "Notes"
+msgstr "Notas"
+
+#. translators: %s: target status label.
+#: includes/admin/views/bookings.php:117
+#, php-format
+msgid "Mark as %s"
+msgstr "Marcar como %s"
+
+#: includes/admin/views/bookings.php:127
+msgid "History"
+msgstr "Historial"
+
+#: includes/admin/views/bookings.php:141
+msgid "← Back to all bookings"
+msgstr "← Volver a todas las reservas"
+
+#: includes/admin/views/bookings.php:157
+msgid "Delete booking"
+msgstr "Eliminar reserva"
+
+#: includes/admin/views/bookings.php:164
+msgid "Add a booking"
+msgstr "Añadir una reserva"
+
+#: includes/admin/views/bookings.php:168
+msgid "Create at least one service and one resource before adding bookings."
+msgstr "Crea al menos un servicio y un recurso antes de añadir reservas."
+
+#. translators: %s: timezone name.
+#: includes/admin/views/bookings.php:215
+#, php-format
+msgid "Time zone: %s"
+msgstr "Zona horaria: %s"
+
+#: includes/admin/views/bookings.php:227
+#: includes/admin/views/resources.php:36
+#: includes/admin/views/resources.php:116
+msgid "Email"
+msgstr "Correo electrónico"
+
+#: includes/admin/views/bookings.php:231
+msgid "Phone"
+msgstr "Teléfono"
+
+#: includes/admin/views/bookings.php:252
+msgid "Create booking"
+msgstr "Crear reserva"
+
+#: includes/admin/views/bookings.php:260
+msgid "Search bookings"
+msgstr "Buscar reservas"
+
+#: includes/admin/views/calendar.php:33
+msgid "All resources"
+msgstr "Todos los recursos"
+
+#: includes/admin/views/calendar.php:44
+msgid "The calendar loads its bookings and blocks from this site's REST API."
+msgstr "El calendario carga sus reservas y sus bloqueos desde la API REST de este sitio."
+
+#: includes/admin/views/calendar.php:56
+msgid "The calendar needs JavaScript. The same data is served by the REST API as JSON."
+msgstr "El calendario necesita JavaScript. La API REST sirve los mismos datos en formato JSON."
+
+#: includes/admin/views/metrics.php:83
+msgid "Occupancy, revenue and no-show rate for the selected period."
+msgstr "Ocupación, ingresos y tasa de no presentados del periodo seleccionado."
+
+#: includes/admin/views/metrics.php:91
+msgid "From"
+msgstr "Desde"
+
+#: includes/admin/views/metrics.php:93
+msgid "To"
+msgstr "Hasta"
+
+#: includes/admin/views/metrics.php:95
+msgid "Apply"
+msgstr "Aplicar"
+
+#. translators: %s: site timezone, for example Europe/Madrid.
+#: includes/admin/views/metrics.php:102
+#, php-format
+msgid "Dates are read in the site timezone (%s) and booked minutes only count appointments that were not cancelled."
+msgstr "Las fechas se interpretan en la zona horaria del sitio (%s) y los minutos reservados solo cuentan las citas que no se cancelaron."
+
+#: includes/admin/views/metrics.php:110
+msgid "Total bookings"
+msgstr "Reservas totales"
+
+#. translators: %s: number of pending bookings.
+#: includes/admin/views/metrics.php:118
+#, php-format
+msgid "%s pending"
+msgstr "%s pendientes"
+
+#: includes/admin/views/metrics.php:126
+#: includes/admin/views/metrics.php:183
+#: includes/admin/views/metrics.php:223
+msgid "Revenue"
+msgstr "Ingresos"
+
+#. translators: %s: number of completed bookings.
+#: includes/admin/views/metrics.php:134
+#, php-format
+msgid "%s completed"
+msgstr "%s completadas"
+
+#: includes/admin/views/metrics.php:142
+msgid "No-show rate"
+msgstr "Tasa de no presentados"
+
+#. translators: %s: number of no-show bookings.
+#: includes/admin/views/metrics.php:150
+#, php-format
+msgid "%s no-shows"
+msgstr "%s no presentados"
+
+#: includes/admin/views/metrics.php:158
+msgid "Cancellation rate"
+msgstr "Tasa de cancelaciones"
+
+#. translators: %s: number of cancelled bookings.
+#: includes/admin/views/metrics.php:166
+#, php-format
+msgid "%s cancelled"
+msgstr "%s canceladas"
+
+#: includes/admin/views/metrics.php:175
+msgid "By resource"
+msgstr "Por recurso"
+
+#: includes/admin/views/metrics.php:182
+msgid "Booked hours"
+msgstr "Horas reservadas"
+
+#: includes/admin/views/metrics.php:184
+msgid "No-shows"
+msgstr "No presentados"
+
+#: includes/admin/views/metrics.php:190
+msgid "No bookings per resource in this period."
+msgstr "No hay reservas por recurso en este periodo."
+
+#: includes/admin/views/metrics.php:216
+msgid "By service"
+msgstr "Por servicio"
+
+#: includes/admin/views/metrics.php:229
+msgid "No bookings per service in this period."
+msgstr "No hay reservas por servicio en este periodo."
+
+#: includes/admin/views/metrics.php:253
+msgid "Occupancy"
+msgstr "Ocupación"
+
+#. translators: 1: booked hours, 2: open hours, 3: occupancy percentage.
+#: includes/admin/views/metrics.php:259
+#, php-format
+msgid "%1$s of %2$s open hours booked (%3$s%%)."
+msgstr "%1$s de %2$s horas de apertura reservadas (%3$s%%)."
+
+#. translators: 1: booked minutes, 2: open minutes.
+#: includes/admin/views/metrics.php:271
+#, php-format
+msgid "Booked minutes: %1$s. Open minutes: %2$s, computed from the weekly schedule of the resources multiplied by the whole weeks in the period."
+msgstr "Minutos reservados: %1$s. Minutos de apertura: %2$s, calculados a partir del horario semanal de los recursos multiplicado por las semanas completas del periodo."
+
+#: includes/admin/views/metrics.php:280
+msgid "No weekly schedule is configured yet, so there are no open minutes to compare against."
+msgstr "Todavía no hay ningún horario semanal configurado, así que no hay minutos de apertura con los que comparar."
+
+#: includes/admin/views/metrics.php:286
+msgid "Next appointments"
+msgstr "Próximas citas"
+
+#: includes/admin/views/metrics.php:289
+msgid "No upcoming appointments."
+msgstr "No hay próximas citas."
+
+#: includes/admin/views/resources.php:25
+msgid "Add resource"
+msgstr "Añadir recurso"
+
+#: includes/admin/views/resources.php:35
+#: includes/admin/views/resources.php:108
+#: includes/admin/views/services.php:30
+#: includes/admin/views/services.php:104
+msgid "Name"
+msgstr "Nombre"
+
+#: includes/admin/views/resources.php:37
+#: includes/admin/views/resources.php:123
+msgid "Timezone"
+msgstr "Zona horaria"
+
+#: includes/admin/views/resources.php:39
+#: includes/admin/views/services.php:35
+msgid "Actions"
+msgstr "Acciones"
+
+#: includes/admin/views/resources.php:44
+msgid "No resources yet. Create the first one."
+msgstr "Todavía no hay recursos. Crea el primero."
+
+#: includes/admin/views/resources.php:58
+#: includes/admin/views/resources.php:252
+msgid "None"
+msgstr "Ninguno"
+
+#: includes/admin/views/resources.php:65
+#: includes/admin/views/resources.php:126
+msgid "Site timezone"
+msgstr "Zona horaria del sitio"
+
+#: includes/admin/views/resources.php:70
+#: includes/admin/views/resources.php:148
+#: includes/admin/views/services.php:66
+#: includes/admin/views/services.php:144
+msgid "Active"
+msgstr "Activo"
+
+#: includes/admin/views/resources.php:70
+#: includes/admin/views/resources.php:149
+#: includes/admin/views/services.php:66
+#: includes/admin/views/services.php:145
+msgid "Inactive"
+msgstr "Inactivo"
+
+#: includes/admin/views/resources.php:75
+#: includes/admin/views/services.php:71
+msgid "Edit"
+msgstr "Editar"
+
+#: includes/admin/views/resources.php:86
+#: includes/admin/views/services.php:82
+msgid "Delete"
+msgstr "Eliminar"
+
+#: includes/admin/views/resources.php:97
+msgid "Edit resource"
+msgstr "Editar recurso"
+
+#: includes/admin/views/resources.php:97
+msgid "New resource"
+msgstr "Nuevo recurso"
+
+#: includes/admin/views/resources.php:112
+#: includes/admin/views/services.php:108
+msgid "Description"
+msgstr "Descripción"
+
+#: includes/admin/views/resources.php:119
+msgid "Used for the staff notifications of this resource."
+msgstr "Se usa para las notificaciones al personal de este recurso."
+
+#. translators: %s: site timezone name.
+#: includes/admin/views/resources.php:137
+#, php-format
+msgid "Leave it empty to use the site timezone (%s)."
+msgstr "Déjalo vacío para usar la zona horaria del sitio (%s)."
+
+#: includes/admin/views/resources.php:155
+msgid "Save resource"
+msgstr "Guardar recurso"
+
+#: includes/admin/views/resources.php:155
+msgid "Create resource"
+msgstr "Crear recurso"
+
+#: includes/admin/views/resources.php:167
+msgid "Weekly hours"
+msgstr "Horario semanal"
+
+#: includes/admin/views/resources.php:169
+msgid "A resource with no weekly hours is treated as always available."
+msgstr "Un recurso sin horario semanal se considera siempre disponible."
+
+#: includes/admin/views/resources.php:190
+msgid "Open"
+msgstr "Abierto"
+
+#. translators: %s: weekday name.
+#: includes/admin/views/resources.php:196
+#, php-format
+msgid "%s opening time"
+msgstr "Hora de apertura: %s"
+
+#. translators: %s: weekday name.
+#: includes/admin/views/resources.php:202
+#, php-format
+msgid "%s closing time"
+msgstr "Hora de cierre: %s"
+
+#: includes/admin/views/resources.php:209
+msgid "Save weekly hours"
+msgstr "Guardar horario semanal"
+
+#: includes/admin/views/resources.php:214
+msgid "Date exceptions"
+msgstr "Excepciones de fecha"
+
+#: includes/admin/views/resources.php:216
+msgid "An exception replaces the weekly hours of a single date. Saving the same date twice updates it."
+msgstr "Una excepción sustituye el horario semanal de una fecha concreta. Si guardas la misma fecha dos veces, se actualiza."
+
+#: includes/admin/views/resources.php:222
+#: includes/admin/views/resources.php:268
+msgid "Date"
+msgstr "Fecha"
+
+#: includes/admin/views/resources.php:223
+msgid "Hours"
+msgstr "Horas"
+
+#: includes/admin/views/resources.php:224
+#: includes/admin/views/resources.php:302
+msgid "Note"
+msgstr "Nota"
+
+#: includes/admin/views/resources.php:229
+msgid "No date exceptions yet."
+msgstr "Todavía no hay excepciones de fecha."
+
+#: includes/admin/views/resources.php:236
+msgid "Closed"
+msgstr "Cerrado"
+
+#. translators: 1: opening time, 2: closing time.
+#: includes/admin/views/resources.php:241
+#, php-format
+msgid "%1$s to %2$s"
+msgstr "%1$s a %2$s"
+
+#: includes/admin/views/resources.php:271
+msgid "Days without an exception follow the weekly hours."
+msgstr "Los días sin excepción siguen el horario semanal."
+
+#: includes/admin/views/resources.php:275
+msgid "Whole day"
+msgstr "Todo el día"
+
+#: includes/admin/views/resources.php:279
+msgid "Closed all day"
+msgstr "Cerrado todo el día"
+
+#: includes/admin/views/resources.php:284
+msgid "Opening window"
+msgstr "Franja de apertura"
+
+#: includes/admin/views/resources.php:290
+msgid "Opening time"
+msgstr "Hora de apertura"
+
+#: includes/admin/views/resources.php:296
+msgid "Closing time"
+msgstr "Hora de cierre"
+
+#: includes/admin/views/resources.php:298
+msgid "Ignored when the whole day is closed."
+msgstr "Se ignora cuando todo el día está cerrado."
+
+#: includes/admin/views/resources.php:307
+msgid "Save exception"
+msgstr "Guardar excepción"
+
+#: includes/admin/views/services.php:20
+msgid "Add service"
+msgstr "Añadir servicio"
+
+#: includes/admin/views/services.php:32
+#: includes/admin/views/services.php:116
+msgid "Price"
+msgstr "Precio"
+
+#: includes/admin/views/services.php:33
+msgid "Buffers"
+msgstr "Márgenes"
+
+#: includes/admin/views/services.php:40
+msgid "No services yet. Create the first one."
+msgstr "Todavía no hay servicios. Crea el primero."
+
+#. translators: 1: minutes before, 2: minutes after.
+#: includes/admin/views/services.php:57
+#, php-format
+msgid "%1$d / %2$d min"
+msgstr "%1$d / %2$d min"
+
+#: includes/admin/views/services.php:93
+msgid "Edit service"
+msgstr "Editar servicio"
+
+#: includes/admin/views/services.php:93
+msgid "New service"
+msgstr "Nuevo servicio"
+
+#: includes/admin/views/services.php:112
+msgid "Duration (minutes)"
+msgstr "Duración (minutos)"
+
+#: includes/admin/views/services.php:123
+msgid "Buffer around the appointment"
+msgstr "Margen alrededor de la cita"
+
+#: includes/admin/views/services.php:126
+msgid "Before"
+msgstr "Antes"
+
+#: includes/admin/views/services.php:130
+msgid "After"
+msgstr "Después"
+
+#: includes/admin/views/services.php:133
+msgid "Cleaning or travel time. It blocks the slot without counting as appointment time."
+msgstr "Tiempo de limpieza o desplazamiento. Bloquea el hueco sin contar como tiempo de cita."
+
+#: includes/admin/views/services.php:137
+msgid "Capacity"
+msgstr "Capacidad"
+
+#: includes/admin/views/services.php:151
+msgid "Save service"
+msgstr "Guardar servicio"
+
+#: includes/admin/views/services.php:151
+msgid "Create service"
+msgstr "Crear servicio"
+
+#: includes/admin/views/settings.php:27
+msgid "Business"
+msgstr "Negocio"
+
+#: includes/admin/views/settings.php:30
+msgid "Business name"
+msgstr "Nombre del negocio"
+
+#: includes/admin/views/settings.php:33
+msgid "Shown in the emails and in the booking pages."
+msgstr "Se muestra en los correos electrónicos y en las páginas de reserva."
+
+#: includes/admin/views/settings.php:37
+msgid "Admin email"
+msgstr "Correo del administrador"
+
+#: includes/admin/views/settings.php:40
+msgid "Receives the staff notifications of every booking."
+msgstr "Recibe las notificaciones al personal de cada reserva."
+
+#: includes/admin/views/settings.php:44
+msgid "Currency"
+msgstr "Moneda"
+
+#: includes/admin/views/settings.php:47
+msgid "Three-letter ISO code, for example EUR or USD."
+msgstr "Código ISO de tres letras, por ejemplo EUR o USD."
+
+#: includes/admin/views/settings.php:51
+msgid "Week starts on"
+msgstr "La semana empieza en"
+
+#: includes/admin/views/settings.php:64
+msgid "Notifications"
+msgstr "Notificaciones"
+
+#: includes/admin/views/settings.php:67
+msgid "Email the staff"
+msgstr "Enviar un correo al personal"
+
+#: includes/admin/views/settings.php:71
+msgid "Send an email to the admin address when a booking is created, confirmed or cancelled."
+msgstr "Envía un correo electrónico a la dirección del administrador cuando se crea, se confirma o se cancela una reserva."
+
+#: includes/admin/views/settings.php:76
+msgid "Email the customer"
+msgstr "Enviar un correo al cliente"
+
+#: includes/admin/views/settings.php:80
+msgid "Send an email to the customer when a booking is created, confirmed or cancelled."
+msgstr "Envía un correo electrónico al cliente cuando se crea, se confirma o se cancela una reserva."
+
+#: includes/admin/views/settings.php:85
+msgid "Confirmation"
+msgstr "Confirmación"
+
+#: includes/admin/views/settings.php:89
+msgid "New bookings wait for staff confirmation before taking the slot."
+msgstr "Las reservas nuevas esperan la confirmación del personal antes de ocupar el hueco."
+
+#: includes/admin/views/settings.php:94
+msgid "Reminders"
+msgstr "Recordatorios"
+
+#: includes/admin/views/settings.php:98
+msgid "Send a reminder before the appointment."
+msgstr "Envía un recordatorio antes de la cita."
+
+#: includes/admin/views/settings.php:101
+msgid "Hours before the appointment"
+msgstr "Horas antes de la cita"
+
+#: includes/admin/views/settings.php:108
+msgid "Payments (Stripe)"
+msgstr "Pagos (Stripe)"
+
+#: includes/admin/views/settings.php:111
+msgid "Stripe"
+msgstr "Stripe"
+
+#: includes/admin/views/settings.php:115
+msgid "Enable card payments through Stripe Checkout."
+msgstr "Activa los pagos con tarjeta a través de Stripe Checkout."
+
+#: includes/admin/views/settings.php:120
+msgid "Mode"
+msgstr "Modo"
+
+#: includes/admin/views/settings.php:123
+msgid "Test"
+msgstr "Prueba"
+
+#: includes/admin/views/settings.php:124
+msgid "Live"
+msgstr "Producción"
+
+#: includes/admin/views/settings.php:129
+msgid "Publishable key"
+msgstr "Clave publicable"
+
+#: includes/admin/views/settings.php:133
+msgid "Secret key"
+msgstr "Clave secreta"
+
+#: includes/admin/views/settings.php:137
+msgid "Webhook signing secret"
+msgstr "Secreto de firma del webhook"
+
+#. translators: %s: Stripe webhook URL.
+#: includes/admin/views/settings.php:146
+#, php-format
+msgid "The secret keys are stored in this site's options. The webhook URL to register in Stripe is %s."
+msgstr "Las claves secretas se guardan en las opciones de este sitio. La URL del webhook que debes registrar en Stripe es %s."
+
+#: includes/admin/views/settings.php:152
+msgid "Save settings"
+msgstr "Guardar ajustes"
+
+#: includes/class-wpb-datetime.php:167
+msgid "Sunday"
+msgstr "Domingo"
+
+#: includes/class-wpb-datetime.php:168
+msgid "Monday"
+msgstr "Lunes"
+
+#: includes/class-wpb-datetime.php:169
+msgid "Tuesday"
+msgstr "Martes"
+
+#: includes/class-wpb-datetime.php:170
+msgid "Wednesday"
+msgstr "Miércoles"
+
+#: includes/class-wpb-datetime.php:171
+msgid "Thursday"
+msgstr "Jueves"
+
+#: includes/class-wpb-datetime.php:172
+msgid "Friday"
+msgstr "Viernes"
+
+#: includes/class-wpb-datetime.php:173
+msgid "Saturday"
+msgstr "Sábado"
+
+#: includes/class-wpb-ical.php:224
+#: includes/class-wpb-stripe.php:660
+msgid "Appointment"
+msgstr "Cita"
+
+#. translators: %s: booking status.
+#: includes/class-wpb-ical.php:236
+#, php-format
+msgid "Status: %s"
+msgstr "Estado: %s"
+
+#: includes/class-wpb-ical.php:290
+msgid "This calendar does not exist."
+msgstr "Este calendario no existe."
+
+#: includes/class-wpb-mailer.php:49
+msgid "Booking received"
+msgstr "Reserva recibida"
+
+#: includes/class-wpb-mailer.php:50
+msgid "New booking"
+msgstr "Nueva reserva"
+
+#: includes/class-wpb-mailer.php:51
+msgid "Booking confirmed"
+msgstr "Reserva confirmada"
+
+#: includes/class-wpb-mailer.php:52
+msgid "Booking cancelled"
+msgstr "Reserva cancelada"
+
+#: includes/class-wpb-mailer.php:53
+msgid "Booking rescheduled"
+msgstr "Reserva reprogramada"
+
+#: includes/class-wpb-mailer.php:54
+msgid "Appointment reminder"
+msgstr "Recordatorio de cita"
+
+#: includes/class-wpb-mailer.php:216
+#: includes/views/portal/portal.php:53
+msgid "Date and time"
+msgstr "Fecha y hora"
+
+#: includes/class-wpb-mailer.php:225
+msgid "Reference"
+msgstr "Referencia"
+
+#: includes/class-wpb-mailer.php:233
+msgid "Booking details"
+msgstr "Detalles de la reserva"
+
+#: includes/class-wpb-notification-queue.php:79
+msgid "A notification needs a booking and a type."
+msgstr "Una notificación necesita una reserva y un tipo."
+
+#: includes/class-wpb-notification-queue.php:87
+msgid "A notification needs a valid recipient address."
+msgstr "Una notificación necesita una dirección de destinatario válida."
+
+#: includes/class-wpb-notification-queue.php:113
+msgid "The notification could not be queued."
+msgstr "No se pudo poner la notificación en cola."
+
+#: includes/class-wpb-notifier.php:219
+msgid "A notification could not be queued."
+msgstr "No se pudo poner una notificación en cola."
+
+#: includes/class-wpb-notifier.php:301
+msgid "A notification could not be sent."
+msgstr "No se pudo enviar una notificación."
+
+#: includes/class-wpb-portal.php:149
+msgid "This booking link is not valid."
+msgstr "Este enlace de reserva no es válido."
+
+#: includes/class-wpb-portal.php:155
+msgid "This booking does not exist or is no longer available."
+msgstr "Esta reserva no existe o ya no está disponible."
+
+#: includes/class-wpb-reminders.php:99
+msgid "Every five minutes (WP Booking)"
+msgstr "Cada cinco minutos (WP Booking)"
+
+#: includes/class-wpb-reminders.php:189
+msgid "The email template produced an empty message."
+msgstr "La plantilla del correo electrónico generó un mensaje vacío."
+
+#: includes/class-wpb-reminders.php:196
+msgid "wp_mail() could not send the message."
+msgstr "wp_mail() no pudo enviar el mensaje."
+
+#. translators: 1: message label, 2: email address.
+#: includes/class-wpb-reminders.php:209
+#, php-format
+msgid "%1$s sent to %2$s."
+msgstr "%1$s enviado a %2$s."
+
+#. translators: 1: message label, 2: email address, 3: attempt number, 4: maximum attempts.
+#: includes/class-wpb-reminders.php:237
+#, php-format
+msgid "%1$s to %2$s failed (attempt %3$d of %4$d)."
+msgstr "%1$s a %2$s falló (intento %3$d de %4$d)."
+
+#: includes/class-wpb-reminders.php:304
+msgid "Booking confirmation email"
+msgstr "Correo de confirmación de reserva"
+
+#: includes/class-wpb-reminders.php:305
+msgid "New booking alert"
+msgstr "Aviso de nueva reserva"
+
+#: includes/class-wpb-reminders.php:306
+msgid "Booking confirmed email"
+msgstr "Correo de reserva confirmada"
+
+#: includes/class-wpb-reminders.php:307
+msgid "Booking cancelled email"
+msgstr "Correo de reserva cancelada"
+
+#: includes/class-wpb-reminders.php:308
+msgid "Booking rescheduled email"
+msgstr "Correo de reserva reprogramada"
+
+#: includes/class-wpb-reminders.php:309
+msgid "Appointment reminder email"
+msgstr "Correo de recordatorio de cita"
+
+#. translators: 1: business name, 2: message title.
+#: includes/class-wpb-reminders.php:337
+#, php-format
+msgid "[%1$s] %2$s"
+msgstr "[%1$s] %2$s"
+
+#: includes/class-wpb-stripe.php:150
+msgid "A valid REST nonce is required to start a payment."
+msgstr "Se requiere un nonce REST válido para iniciar un pago."
+
+#: includes/class-wpb-stripe.php:213
+msgid "A valid booking is required."
+msgstr "Se requiere una reserva válida."
+
+#: includes/class-wpb-stripe.php:217
+msgid "Card payments are not enabled on this site."
+msgstr "Los pagos con tarjeta no están activados en este sitio."
+
+#: includes/class-wpb-stripe.php:223
+#: includes/class-wpb-stripe.php:581
+#: includes/class-wpb-stripe.php:598
+#: includes/domain/class-wpb-booking-service.php:180
+#: includes/domain/class-wpb-booking-service.php:258
+#: includes/rest/class-wpb-rest-bookings.php:287
+msgid "Booking not found."
+msgstr "Reserva no encontrada."
+
+#: includes/class-wpb-stripe.php:227
+msgid "This booking is already paid."
+msgstr "Esta reserva ya está pagada."
+
+#: includes/class-wpb-stripe.php:233
+msgid "This booking has no amount to charge."
+msgstr "Esta reserva no tiene ningún importe que cobrar."
+
+#: includes/class-wpb-stripe.php:290
+msgid "Stripe returned an unexpected response."
+msgstr "Stripe devolvió una respuesta inesperada."
+
+#. translators: %s: Stripe Checkout Session id.
+#: includes/class-wpb-stripe.php:304
+#, php-format
+msgid "Stripe Checkout Session %s opened."
+msgstr "Sesión de Stripe Checkout %s abierta."
+
+#: includes/class-wpb-stripe.php:358
+msgid "The Stripe signature could not be verified."
+msgstr "No se pudo verificar la firma de Stripe."
+
+#: includes/class-wpb-stripe.php:370
+msgid "The Stripe event could not be read."
+msgstr "No se pudo leer el evento de Stripe."
+
+#. translators: %s: Stripe Checkout Session id.
+#: includes/class-wpb-stripe.php:444
+#, php-format
+msgid "Payment received for Stripe Checkout Session %s."
+msgstr "Pago recibido para la sesión de Stripe Checkout %s."
+
+#. translators: %s: Stripe charge id.
+#: includes/class-wpb-stripe.php:495
+#, php-format
+msgid "Refund recorded for Stripe charge %s."
+msgstr "Reembolso registrado para el cargo de Stripe %s."
+
+#: includes/class-wpb-stripe.php:592
+msgid "A booking id or a booking token is required."
+msgstr "Se requiere un id de reserva o un token de reserva."
+
+#: includes/class-wpb-stripe.php:697
+msgid "Stripe rejected the request."
+msgstr "Stripe rechazó la solicitud."
+
+#: includes/class-wpb-webhook.php:179
+msgid "The event could not be encoded as JSON."
+msgstr "No se pudo codificar el evento como JSON."
+
+#: includes/domain/class-wpb-availability.php:187
+msgid "That date is not valid."
+msgstr "Esa fecha no es válida."
+
+#: includes/domain/class-wpb-availability.php:211
+msgid "The opening window is not valid."
+msgstr "La franja de apertura no es válida."
+
+#: includes/domain/class-wpb-booking-service.php:56
+msgid "Completed"
+msgstr "Completada"
+
+#: includes/domain/class-wpb-booking-service.php:57
+msgid "Cancelled"
+msgstr "Cancelada"
+
+#: includes/domain/class-wpb-booking-service.php:58
+msgid "No-show"
+msgstr "No presentado"
+
+#: includes/domain/class-wpb-booking-service.php:136
+#: includes/domain/class-wpb-booking-service.php:301
+#: includes/domain/class-wpb-booking-service.php:524
+msgid "That slot was booked a moment ago. Please choose another one."
+msgstr "Ese hueco se reservó hace un momento. Elige otro, por favor."
+
+#. translators: 1: customer name, 2: start time, 3: status.
+#: includes/domain/class-wpb-booking-service.php:146
+#, php-format
+msgid "Booking created for %1$s at %2$s with status %3$s."
+msgstr "Reserva creada para %1$s a las %2$s con estado %3$s."
+
+#: includes/domain/class-wpb-booking-service.php:187
+msgid "Unknown booking status."
+msgstr "Estado de reserva desconocido."
+
+#. translators: 1: current status, 2: requested status.
+#: includes/domain/class-wpb-booking-service.php:201
+#, php-format
+msgid "A booking cannot go from %1$s to %2$s."
+msgstr "Una reserva no puede pasar de %1$s a %2$s."
+
+#: includes/domain/class-wpb-booking-service.php:262
+msgid "A finished or cancelled booking cannot be moved."
+msgstr "Una reserva terminada o cancelada no se puede mover."
+
+#: includes/domain/class-wpb-booking-service.php:268
+msgid "The service of this booking no longer exists."
+msgstr "El servicio de esta reserva ya no existe."
+
+#. translators: 1: old start, 2: new start.
+#: includes/domain/class-wpb-booking-service.php:319
+#, php-format
+msgid "Moved from %1$s to %2$s."
+msgstr "Movida de %1$s a %2$s."
+
+#: includes/domain/class-wpb-booking-service.php:383
+msgid "The customer name is required."
+msgstr "El nombre del cliente es obligatorio."
+
+#: includes/domain/class-wpb-booking-service.php:389
+msgid "A valid customer email is required."
+msgstr "Se requiere un correo electrónico de cliente válido."
+
+#: includes/domain/class-wpb-booking-service.php:395
+msgid "Choose a valid service."
+msgstr "Elige un servicio válido."
+
+#: includes/domain/class-wpb-booking-service.php:401
+msgid "Choose a valid resource."
+msgstr "Elige un recurso válido."
+
+#: includes/domain/class-wpb-booking-service.php:450
+msgid "Choose a valid start date and time."
+msgstr "Elige una fecha y hora de inicio válidas."
+
+#: includes/domain/class-wpb-booking-service.php:459
+msgid "A booking cannot be created in the past."
+msgstr "No se puede crear una reserva en el pasado."
+
+#: includes/domain/class-wpb-booking-service.php:465
+msgid "The resource is not available at that time."
+msgstr "El recurso no está disponible a esa hora."
+
+#. translators: %s: conflicting start time.
+#: includes/domain/class-wpb-booking-service.php:499
+#, php-format
+msgid "That slot is already taken (booking at %s)."
+msgstr "Ese hueco ya está ocupado (reserva a las %s)."
+
+#: includes/domain/class-wpb-repository.php:113
+msgid "Could not save the record."
+msgstr "No se pudo guardar el registro."
+
+#: includes/domain/class-wpb-repository.php:141
+msgid "Could not update the record."
+msgstr "No se pudo actualizar el registro."
+
+#: includes/domain/class-wpb-resource-repository.php:54
+msgid "The resource needs a name."
+msgstr "El recurso necesita un nombre."
+
+#: includes/domain/class-wpb-service-repository.php:73
+msgid "The service needs a name."
+msgstr "El servicio necesita un nombre."
+
+#: includes/domain/class-wpb-service-repository.php:79
+msgid "Duration must be between 5 and 1440 minutes."
+msgstr "La duración debe estar entre 5 y 1440 minutos."
+
+#: includes/domain/class-wpb-service-repository.php:89
+msgid "The price cannot be negative."
+msgstr "El precio no puede ser negativo."
+
+#: includes/rest/class-wpb-rest-availability.php:148
+#: includes/rest/class-wpb-rest-resources.php:267
+msgid "The date must be a real calendar date in YYYY-MM-DD format."
+msgstr "La fecha debe ser una fecha real del calendario en formato AAAA-MM-DD."
+
+#: includes/rest/class-wpb-rest-availability.php:175
+msgid "The month must use the YYYY-MM format."
+msgstr "El mes debe usar el formato AAAA-MM."
+
+#: includes/rest/class-wpb-rest-bookings.php:101
+msgid "A valid REST nonce is required to create a booking."
+msgstr "Se requiere un nonce REST válido para crear una reserva."
+
+#: includes/rest/class-wpb-rest-bookings.php:226
+msgid "Provide a status or a start time to change."
+msgstr "Indica un estado o una hora de inicio que cambiar."
+
+#. translators: %s: name of the request parameter.
+#: includes/rest/class-wpb-rest-calendar.php:129
+#, php-format
+msgid "The %s boundary is not a valid date and time."
+msgstr "El límite %s no es una fecha y hora válidas."
+
+#: includes/rest/class-wpb-rest-controller.php:51
+msgid "You are not allowed to manage bookings."
+msgstr "No tienes permiso para gestionar reservas."
+
+#: includes/rest/class-wpb-rest-resources.php:103
+msgid "You are not allowed to list inactive resources."
+msgstr "No tienes permiso para listar recursos inactivos."
+
+#. translators: %d: number of bookings.
+#: includes/rest/class-wpb-rest-resources.php:220
+#, php-format
+msgid "This resource cannot be deleted: %d bookings still reference it."
+msgstr "Este recurso no se puede eliminar: %d reservas todavía lo referencian."
+
+#: includes/rest/class-wpb-rest-resources.php:311
+msgid "Resource not found."
+msgstr "Recurso no encontrado."
+
+#: includes/rest/class-wpb-rest-services.php:93
+msgid "You are not allowed to list inactive services."
+msgstr "No tienes permiso para listar servicios inactivos."
+
+#. translators: %d: number of bookings.
+#: includes/rest/class-wpb-rest-services.php:225
+#, php-format
+msgid "This service cannot be deleted: %d bookings still reference it."
+msgstr "Este servicio no se puede eliminar: %d reservas todavía lo referencian."
+
+#: includes/rest/class-wpb-rest-services.php:268
+msgid "Service not found."
+msgstr "Servicio no encontrado."
+
+#. translators: 1: customer name, 2: customer email.
+#: includes/views/emails/admin-created.php:18
+#, php-format
+msgid "%1$s (%2$s) created a booking."
+msgstr "%1$s (%2$s) ha creado una reserva."
+
+#. translators: %s: customer phone number.
+#: includes/views/emails/admin-created.php:28
+#, php-format
+msgid "Phone: %s"
+msgstr "Teléfono: %s"
+
+#: includes/views/emails/admin-created.php:35
+msgid "Open the bookings screen"
+msgstr "Abrir la pantalla de reservas"
+
+#: includes/views/emails/customer-cancelled.php:15
+msgid "Your booking has been cancelled. The details of the cancelled appointment are below."
+msgstr "Tu reserva se ha cancelado. Los detalles de la cita cancelada están a continuación."
+
+#. translators: %s: business name.
+#: includes/views/emails/customer-cancelled.php:21
+#, php-format
+msgid "If you did not expect this, please contact %s."
+msgstr "Si no esperabas esto, ponte en contacto con %s."
+
+#: includes/views/emails/customer-confirmed.php:15
+msgid "Your booking is confirmed. The appointment details are below."
+msgstr "Tu reserva está confirmada. Los detalles de la cita están a continuación."
+
+#: includes/views/emails/customer-confirmed.php:16
+msgid "Please arrive a few minutes before the start time. If you cannot attend, reschedule or cancel as soon as possible."
+msgstr "Llega unos minutos antes de la hora de inicio. Si no puedes asistir, reprograma o cancela la cita cuanto antes."
+
+#. translators: %s: link to the booking portal.
+#: includes/views/emails/customer-confirmed.php:22
+#: includes/views/emails/customer-created.php:27
+#, php-format
+msgid "You can view, reschedule or cancel it here: %s"
+msgstr "Puedes verla, reprogramarla o cancelarla aquí: %s"
+
+#: includes/views/emails/customer-confirmed.php:23
+#: includes/views/emails/customer-created.php:28
+#: includes/views/emails/customer-reminder.php:27
+#: includes/views/emails/customer-rescheduled.php:27
+msgid "Manage my booking"
+msgstr "Gestionar mi reserva"
+
+#. translators: %s: customer name.
+#: includes/views/emails/customer-created.php:18
+#, php-format
+msgid "Hello %s, thank you for your booking. The details are below."
+msgstr "Hola %s, gracias por tu reserva. Los detalles están a continuación."
+
+#: includes/views/emails/customer-reminder.php:18
+msgid "This is a reminder for your upcoming appointment:"
+msgstr "Este es un recordatorio de tu próxima cita:"
+
+#: includes/views/emails/customer-reminder.php:20
+msgid "If you cannot attend, please reschedule or cancel as soon as possible."
+msgstr "Si no puedes asistir, reprograma o cancela la cita cuanto antes."
+
+#. translators: %s: link to the booking portal.
+#: includes/views/emails/customer-reminder.php:26
+#, php-format
+msgid "Manage your booking here: %s"
+msgstr "Gestiona tu reserva aquí: %s"
+
+#: includes/views/emails/customer-rescheduled.php:18
+msgid "Your booking has been moved. The new time is:"
+msgstr "Tu reserva se ha movido. La nueva hora es:"
+
+#: includes/views/emails/customer-rescheduled.php:20
+msgid "The previous time is no longer reserved for you."
+msgstr "La hora anterior ya no está reservada para ti."
+
+#. translators: %s: link to the booking portal.
+#: includes/views/emails/customer-rescheduled.php:26
+#, php-format
+msgid "You can view or cancel the booking here: %s"
+msgstr "Puedes ver o cancelar la reserva aquí: %s"
+
+#: includes/views/portal/portal.php:21
+msgid "Your booking has been rescheduled."
+msgstr "Tu reserva se ha reprogramado."
+
+#: includes/views/portal/portal.php:22
+msgid "Your booking has been cancelled."
+msgstr "Tu reserva se ha cancelado."
+
+#: includes/views/portal/portal.php:23
+msgid "The booking could not be cancelled. Please try again."
+msgstr "No se pudo cancelar la reserva. Inténtalo de nuevo."
+
+#: includes/views/portal/portal.php:24
+msgid "The booking could not be rescheduled. Please choose another time."
+msgstr "No se pudo reprogramar la reserva. Elige otra hora."
+
+#: includes/views/portal/portal.php:35
+msgid "Manage your booking"
+msgstr "Gestiona tu reserva"
+
+#: includes/views/portal/portal.php:44
+msgid "This booking does not exist or is no longer available. If you need help, please contact the business."
+msgstr "Esta reserva no existe o ya no está disponible. Si necesitas ayuda, ponte en contacto con el negocio."
+
+#: includes/views/portal/portal.php:61
+#: includes/views/portal/portal.php:69
+msgid "Reschedule"
+msgstr "Reprogramar"
+
+#: includes/views/portal/portal.php:67
+msgid "New date and time"
+msgstr "Nueva fecha y hora"
+
+#: includes/views/portal/portal.php:72
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: includes/views/portal/portal.php:78
+msgid "Cancel this booking"
+msgstr "Cancelar esta reserva"
+
+#: includes/views/portal/portal.php:81
+msgid "This booking can no longer be changed. Please contact the business if you need help."
+msgstr "Esta reserva ya no se puede cambiar. Ponte en contacto con el negocio si necesitas ayuda."
+
+#. translators: 1: required PHP version, 2: current PHP version.
+#: wp-booking.php:40
+#, php-format
+msgid "WP Booking requires PHP %1$s or higher. This server runs PHP %2$s."
+msgstr "WP Booking requiere PHP %1$s o superior. Este servidor ejecuta PHP %2$s."
+
+#. translators: 1: required WordPress version, 2: current WordPress version.
+#: wp-booking.php:49
+#, php-format
+msgid "WP Booking requires WordPress %1$s or higher. This site runs WordPress %2$s."
+msgstr "WP Booking requiere WordPress %1$s o superior. Este sitio ejecuta WordPress %2$s."
+#: includes/admin/class-wpb-admin-actions.php:339
+msgid "The payment could not be started."
+msgstr "No se pudo iniciar el pago."
+
+#: includes/admin/views/bookings.php:117
+msgid "Charge %s"
+msgstr "Cobrar %s"
+
+#: includes/views/portal/portal.php:24
+msgid "The payment could not be started. Please try again."
+msgstr "No se pudo iniciar el pago. Inténtalo de nuevo."
+
+#: includes/views/portal/portal.php:25
+msgid "Payment received. Your booking is confirmed."
+msgstr "Pago recibido. Tu reserva está confirmada."
+
+#: includes/views/portal/portal.php:71
+msgid "Payment"
+msgstr "Pago"
+
+#: includes/views/portal/portal.php:81
+msgid "Amount due: %s"
+msgstr "Importe a pagar: %s"
+
+#: includes/views/portal/portal.php:88
+msgid "Pay now"
+msgstr "Pagar ahora"
+

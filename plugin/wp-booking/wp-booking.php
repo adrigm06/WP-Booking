@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       WP Booking
  * Description:       Appointment and booking management for businesses: custom admin panel, availability calendar, booking CRUD, own REST API and automatic notifications.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            WP Booking
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WPB_VERSION', '1.0.0' );
+define( 'WPB_VERSION', '1.1.0' );
 define( 'WPB_FILE', __FILE__ );
 define( 'WPB_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WPB_URL', plugin_dir_url( __FILE__ ) );

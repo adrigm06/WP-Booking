@@ -156,6 +156,25 @@ final class WPB_Portal {
 		}
 
 		$cancel = isset( $_POST['wpb_portal_cancel'] );
+		$pay    = isset( $_POST['wpb_portal_pay'] );
+
+		if ( $pay ) {
+			check_admin_referer( 'wpb_portal_pay_' . $token );
+
+			$session = ( new WPB_Stripe() )->create_checkout_session( (int) $booking['id'] );
+
+			if ( is_wp_error( $session ) || empty( $session['url'] ) ) {
+				wp_safe_redirect( self::url( $token, array( 'done' => 'pay-failed' ) ) );
+				exit;
+			}
+
+			/*
+			 * The Checkout page lives on Stripe's domain, so wp_safe_redirect() would refuse it. The URL
+			 * comes from Stripe's own API response, not from the request, and it is escaped before use.
+			 */
+			wp_redirect( esc_url_raw( $session['url'] ) ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- external payment provider.
+			exit;
+		}
 
 		if ( $cancel ) {
 			check_admin_referer( 'wpb_portal_cancel_' . $token );
