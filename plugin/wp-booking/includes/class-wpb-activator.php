@@ -16,11 +16,6 @@ defined( 'ABSPATH' ) || exit;
 final class WPB_Activator {
 
 	/**
-	 * Option holding the installed schema version.
-	 */
-	const DB_VERSION_OPTION = 'wpb_db_version';
-
-	/**
 	 * Activation hook callback.
 	 *
 	 * @return void
@@ -43,6 +38,8 @@ final class WPB_Activator {
 				add_option( $option_name, $value );
 			}
 		}
+
+		WPB_Schema::install();
 
 		// Rewrite rules are registered on init, which has not run yet at activation time.
 		flush_rewrite_rules();

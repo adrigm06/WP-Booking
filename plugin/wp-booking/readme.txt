@@ -4,7 +4,7 @@ Tags: booking, appointments, reservations, calendar, rest-api
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,10 @@ Yes. It requires PHP 7.4+ and WordPress 6.5+, with the standard `mysqli` extensi
 no build step: the ZIP is the plugin.
 
 == Changelog ==
+
+= 0.2.0 =
+* Database schema: services, resources and bookings tables with a schema version and automatic upgrade.
+* UNIQUE index on (resource_id, start_at) as the database-level guard against double booking.
 
 = 0.1.0 =
 * Initial release: plugin bootstrap, requirement guards, activation/deactivation and i18n.

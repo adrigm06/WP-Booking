@@ -37,8 +37,11 @@ Delivered in slices on branch `feature/wp-booking`; local dev environment is por
   validation, pagination, and `WP_Error` responses with correct HTTP status codes.
 
 - **S7 — No double booking.** A concurrent request for an already-taken slot must fail with a
-  conflict, never write a second overlapping booking: `UNIQUE KEY (resource_id, start_at)` plus
-  transactional insert, verified with a concurrent-request test.
+  conflict, never write a second overlapping booking. Two layers are required because neither is
+  sufficient alone: an overlap check inside a write transaction (serialised by a lock on the
+  resource row) rejects partially overlapping ranges, and `UNIQUE KEY (resource_id, start_at)`
+  makes the exact-same-instant race fail at the database level. Verified with an insert that must
+  be rejected and with a deliberate partial overlap that the index alone does not stop.
 
 - **S8 — Automatic notifications.** L1: "Notificaciones automáticas." Admin and customer emails on
   create/confirm/cancel, and reminders at configurable offsets before the appointment, scheduled
@@ -65,9 +68,9 @@ Delivered in slices on branch `feature/wp-booking`; local dev environment is por
 
 | ID | Specs | Route | Commit |
 | --- | --- | --- | --- |
-| T1 — Local environment: portable PHP, WordPress, SQLite drop-in, WP-CLI, start/stop scripts, verified `HTTP 200` on site and `wp-admin` | S1 | inline | |
-| T2 — Plugin skeleton: header, guards, activation hooks, i18n loading, `readme.txt`, activated and verified notice-free | S2 | inline | |
-| T3 — Data model: `services`, `resources`, `bookings` tables via `dbDelta`, schema version option, unique slot index, uninstall policy | S3,S5,S7 | inline | |
+| T1 — Local environment: portable PHP, WordPress, SQLite drop-in, WP-CLI, start/stop scripts, verified `HTTP 200` on site and `wp-admin` | S1 | inline | `381d848` |
+| T2 — Plugin skeleton: header, guards, activation hooks, i18n loading, `readme.txt`, activated and verified notice-free | S2 | inline | `330ab94` |
+| T3 — Data model: `services`, `resources`, `bookings` tables via `dbDelta`, schema version option, unique slot index, uninstall policy | S3,S5,S7 | inline | in progress |
 | T4 — Admin panel: top-level menu, Bookings list (WP_List_Table), Services/Resources screens, nonces, capabilities | S3,S5 | inline | |
 | T5 — Booking domain: create/update/delete with validation, state machine, audit trail, double-booking rejection | S5,S7 | inline | |
 | T6 — REST API: `wp-booking/v1` CRUD + availability, permissions, schemas, pagination | S6 | inline | |
@@ -105,3 +108,15 @@ Delivered in slices on branch `feature/wp-booking`; local dev environment is por
 - **L3 (evidence, environment):** no PHP/Composer/MySQL/WP-CLI on the machine; Docker 29 installed but
   daemon stopped; Node 24.19.0, npm 11.17.0, git 2.52.0, curl 8.17.0, winget 1.29.380 available.
   WordPress current 7.1.5 (min PHP 7.4); PHP Windows build 8.4.28 chosen.
+
+- **L4 (evidence, T1–T3):** environment verified: `/` 200, `/wp-login.php` 200, `/wp-admin/` 302,
+  `/wp-json/` 200, unknown path 404, no PHP error in the server log; admin login renders the
+  Plugins screen with exactly one active plugin and no PHP notice. Plugin activates, deactivates
+  and reactivates with `WP_DEBUG`/`WP_DEBUG_LOG` on and emits no `debug.log`. Schema verified:
+  `services` 11 columns, `resources` 8, `bookings` 15; index `slot` is UNIQUE on
+  (resource_id, start_at), `period` covers (resource_id, start_at, end_at); `dbDelta` re-run twice
+  is a no-op. A duplicate `(resource_id, start_at)` insert fails with
+  `UNIQUE constraint failed: wp_wpb_bookings.resource_id, wp_wpb_bookings.start_at`, while a
+  partial overlap (09:00-10:00 then 09:30-10:30) is accepted by the index, which is why S7 needs
+  the transactional overlap check and not the index alone. Note: the SQLite drop-in emulates
+  MySQL, so schema introspection must use `DESCRIBE` / `SHOW INDEX`, not `PRAGMA`.
