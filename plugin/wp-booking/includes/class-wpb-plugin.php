@@ -43,6 +43,11 @@ final class WPB_Plugin {
 	public function boot() {
 		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_action( 'plugins_loaded', array( 'WPB_Schema', 'maybe_upgrade' ) );
+
+		if ( is_admin() ) {
+			( new WPB_Admin() )->register();
+			( new WPB_Admin_Actions() )->register();
+		}
 	}
 
 	/**

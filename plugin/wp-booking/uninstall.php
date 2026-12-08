@@ -38,3 +38,17 @@ foreach ( $tables as $table ) {
 
 // Scheduled events.
 wp_clear_scheduled_hook( 'wpb_send_reminders' );
+
+/*
+ * Capability. The plugin main file is not loaded during uninstall, so the class is not
+ * autoloaded here: the removal is done inline on purpose.
+ */
+foreach ( wp_roles()->roles as $wpb_role_name => $wpb_role_data ) {
+	$wpb_role = get_role( $wpb_role_name );
+
+	if ( $wpb_role && $wpb_role->has_cap( 'manage_wpb_bookings' ) ) {
+		$wpb_role->remove_cap( 'manage_wpb_bookings' );
+	}
+}
+
+unset( $wpb_role_name, $wpb_role_data, $wpb_role );

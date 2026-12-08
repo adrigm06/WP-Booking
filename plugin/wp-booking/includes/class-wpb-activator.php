@@ -40,6 +40,7 @@ final class WPB_Activator {
 		}
 
 		WPB_Schema::install();
+		WPB_Capabilities::grant();
 
 		// Rewrite rules are registered on init, which has not run yet at activation time.
 		flush_rewrite_rules();

@@ -1,0 +1,103 @@
+/**
+ * WP Booking admin styles.
+ *
+ * Classic admin UI only: no framework, no build step, no external imports.
+ * Colour variables fall back to the WordPress defaults when the theme colour is absent.
+ */
+
+.wpb-wrap {
+	max-width: 1200px;
+}
+
+.wpb-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+	padding: 16px 20px;
+	margin: 16px 0;
+}
+
+.wpb-card > h2:first-child {
+	margin-top: 0;
+}
+
+.wpb-table {
+	width: 100%;
+}
+
+.wpb-table th {
+	font-weight: 600;
+}
+
+.wpb-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 10px;
+	background: #f0f0f1;
+	color: #3c434a;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.7;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+}
+
+.wpb-badge--pending { background: #fcf3e3; color: #8a6100; }
+.wpb-badge--confirmed { background: #e6f4ea; color: #1a7f37; }
+.wpb-badge--completed { background: #e5f0fa; color: #135e96; }
+.wpb-badge--cancelled { background: #fbeaea; color: #b32d2e; }
+.wpb-badge--no_show { background: #f0f0f1; color: #50575e; }
+
+.wpb-timeline {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-left: 2px solid var(--wp-admin-theme-color, #2271b1);
+}
+
+.wpb-timeline li {
+	padding: 4px 0 4px 12px;
+}
+
+.wpb-timeline__time {
+	display: inline-block;
+	min-width: 130px;
+	color: #50575e;
+	font-variant-numeric: tabular-nums;
+}
+
+.wpb-timeline__text {
+	color: #1d2327;
+}
+
+.wpb-timeline__actor {
+	color: #50575e;
+	font-style: italic;
+}
+
+.wpb-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 12px 0;
+}
+
+.wpb-actions .button {
+	margin: 0;
+}
+
+.wpb-detail th {
+	width: 180px;
+	font-weight: 600;
+}
+
+#wpb-calendar {
+	min-height: 600px;
+	box-sizing: border-box;
+	padding: 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
