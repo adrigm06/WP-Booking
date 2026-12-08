@@ -1,0 +1,20 @@
+# Local dev environment (generated, never committed)
+/wp/
+/.tools/
+
+# Local database and runtime artifacts
+*.log
+debug.log
+.sqlite
+*.sqlite
+*.sqlite.lock
+
+# Editor / OS noise
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Harness skill registry cache
+.atl/
