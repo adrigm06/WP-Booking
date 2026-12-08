@@ -20,7 +20,7 @@ final class WPB_Schema {
 	/**
 	 * Current schema version. Bump whenever a table definition changes.
 	 */
-	const VERSION = '1.0.0';
+	const VERSION = '1.3.0';
 
 	/**
 	 * Option holding the installed schema version.
@@ -87,6 +87,9 @@ final class WPB_Schema {
 		$services        = self::table( 'services' );
 		$resources       = self::table( 'resources' );
 		$bookings        = self::table( 'bookings' );
+		$events          = self::table( 'booking_events' );
+		$schedules       = self::table( 'schedules' );
+		$exceptions      = self::table( 'exceptions' );
 
 		$sql = array();
 
@@ -125,6 +128,9 @@ final class WPB_Schema {
 		 * PHP processes pass every check at the same moment. It does not prevent partially
 		 * overlapping ranges (09:00-10:00 and 09:30-10:30), which the booking service rejects
 		 * inside a transaction. Both layers are required.
+		 *
+		 * block_start/block_end are the appointment widened by the service buffers. Conflict checks
+		 * compare those, so a 15-minute clean-up after a 10:00 appointment really blocks 10:15.
 		 */
 		$sql[] = "CREATE TABLE {$bookings} (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
@@ -135,6 +141,8 @@ final class WPB_Schema {
   customer_phone varchar(50) NULL,
   start_at datetime NOT NULL,
   end_at datetime NOT NULL,
+  block_start datetime NOT NULL,
+  block_end datetime NOT NULL,
   status varchar(20) NOT NULL DEFAULT 'pending',
   payment_status varchar(20) NOT NULL DEFAULT 'none',
   amount_cents int(10) unsigned NOT NULL DEFAULT 0,
@@ -144,10 +152,47 @@ final class WPB_Schema {
   updated_at datetime NOT NULL,
   PRIMARY KEY  (id),
   UNIQUE KEY slot (resource_id,start_at),
-  KEY period (resource_id,start_at,end_at),
+  KEY period (resource_id,block_start,block_end),
   KEY status (status),
   KEY customer_email (customer_email),
   KEY token (token)
+) {$charset_collate};";
+
+		$sql[] = "CREATE TABLE {$events} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  booking_id bigint(20) unsigned NOT NULL,
+  event varchar(40) NOT NULL,
+  actor varchar(191) NOT NULL DEFAULT 'system',
+  message text NULL,
+  created_at datetime NOT NULL,
+  PRIMARY KEY  (id),
+  KEY booking (booking_id,id)
+) {$charset_collate};";
+
+		/*
+		 * Weekly opening hours are rows, not a serialised array: "does any resource open on Sunday
+		 * before 10:00" is then a query, and a calendar editor can save one row per day.
+		 */
+		$sql[] = "CREATE TABLE {$schedules} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  resource_id bigint(20) unsigned NOT NULL,
+  weekday tinyint(1) unsigned NOT NULL,
+  start_time time NOT NULL,
+  end_time time NOT NULL,
+  PRIMARY KEY  (id),
+  KEY resource_weekday (resource_id,weekday)
+) {$charset_collate};";
+
+		$sql[] = "CREATE TABLE {$exceptions} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  resource_id bigint(20) unsigned NOT NULL,
+  exception_date date NOT NULL,
+  closed tinyint(1) unsigned NOT NULL DEFAULT 0,
+  start_time time NULL,
+  end_time time NULL,
+  note varchar(191) NULL,
+  PRIMARY KEY  (id),
+  UNIQUE KEY resource_date (resource_id,exception_date)
 ) {$charset_collate};";
 
 		return $sql;
