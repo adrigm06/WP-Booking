@@ -283,7 +283,7 @@ final class WPB_Notification_Queue {
 			$args[] = $type;
 		}
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is code.
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- table name is code; $sql is prepared here.
 		return $wpdb->query( $wpdb->prepare( $sql, $args ) );
 	}
 

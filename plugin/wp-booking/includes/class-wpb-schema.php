@@ -20,7 +20,7 @@ final class WPB_Schema {
 	/**
 	 * Current schema version. Bump whenever a table definition changes.
 	 */
-	const VERSION = '1.4.0';
+	const VERSION = '1.5.0';
 
 	/**
 	 * Option holding the installed schema version.
@@ -51,7 +51,16 @@ final class WPB_Schema {
 			dbDelta( $sql );
 		}
 
-		update_option( self::VERSION_OPTION, self::VERSION );
+		self::drop_legacy_slot_index();
+
+		/*
+		 * The version is stamped only when the backfill reported success. Otherwise the upgrade is
+		 * retried on the next request instead of leaving every existing booking without a lock while
+		 * the option claims the site is up to date.
+		 */
+		if ( self::backfill_slot_locks() ) {
+			update_option( self::VERSION_OPTION, self::VERSION );
+		}
 	}
 
 	/**
@@ -69,6 +78,84 @@ final class WPB_Schema {
 		self::install();
 
 		return true;
+	}
+
+	/**
+	 * Remove the UNIQUE index older versions kept on bookings.
+	 *
+	 * dbDelta adds and changes columns and indexes but never drops one, so the legacy index has to
+	 * be removed explicitly. Leaving it in place would block rebooking a cancelled slot, which is
+	 * the defect this migration fixes. Idempotent: it returns as soon as the index is absent.
+	 *
+	 * @return void
+	 */
+	private static function drop_legacy_slot_index() {
+		global $wpdb;
+
+		$table = self::table( 'bookings' );
+		$found = false;
+
+		$wpdb->suppress_errors( true );
+		$indexes = $wpdb->get_results( "SHOW INDEX FROM {$table}", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is code.
+		$wpdb->suppress_errors( false );
+
+		foreach ( (array) $indexes as $index ) {
+			if ( isset( $index['Key_name'] ) && 'slot' === $index['Key_name'] ) {
+				$found = true;
+				break;
+			}
+		}
+
+		if ( ! $found ) {
+			return;
+		}
+
+		$wpdb->suppress_errors( true );
+		$wpdb->query( "ALTER TABLE {$table} DROP INDEX slot" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- schema change, table name is code.
+		$wpdb->suppress_errors( false );
+	}
+
+	/**
+	 * Give the lock rows to bookings that hold their slot but predate the lock table.
+	 *
+	 * Without this, an existing site would upgrade and silently lose the race protection for every
+	 * appointment already in the calendar. Idempotent: an existing lock is left alone.
+	 *
+	 * @return bool True when the lock table matches the bookings that need it.
+	 */
+	private static function backfill_slot_locks() {
+		global $wpdb;
+
+		$bookings = self::table( 'bookings' );
+		$locks    = self::table( 'slot_locks' );
+
+		$wpdb->suppress_errors( true );
+		$result = $wpdb->query(
+			"INSERT INTO {$locks} (resource_id, start_at, booking_id, created_at)
+			SELECT b.resource_id, b.start_at, b.id, b.created_at
+			FROM {$bookings} b
+			LEFT JOIN {$locks} l ON l.booking_id = b.id
+			WHERE l.id IS NULL AND b.status IN ('pending','confirmed')"
+		); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- code-owned table names, no user input.
+		$error = $wpdb->last_error;
+		$wpdb->suppress_errors( false );
+
+		if ( false !== $result ) {
+			delete_option( 'wpb_slot_lock_error' );
+
+			return true;
+		}
+
+		/*
+		 * Record why it failed and leave the schema version behind, so the upgrade is retried on the
+		 * next request instead of claiming a state the database is not in. The option is what an
+		 * administrator can look at; it is not logged as a PHP notice, which would fire on every page.
+		 */
+		if ( '' !== trim( (string) $error ) ) {
+			update_option( 'wpb_slot_lock_error', $error );
+		}
+
+		return false;
 	}
 
 	/**
@@ -91,6 +178,7 @@ final class WPB_Schema {
 		$schedules       = self::table( 'schedules' );
 		$exceptions      = self::table( 'exceptions' );
 		$notifications   = self::table( 'notifications' );
+		$locks           = self::table( 'slot_locks' );
 
 		$sql = array();
 
@@ -124,14 +212,12 @@ final class WPB_Schema {
 ) {$charset_collate};";
 
 		/*
-		 * The UNIQUE index on (resource_id, start_at) is the last line of defence against double
-		 * booking: it makes two inserts for the same slot fail at the database level, even if two
-		 * PHP processes pass every check at the same moment. It does not prevent partially
-		 * overlapping ranges (09:00-10:00 and 09:30-10:30), which the booking service rejects
-		 * inside a transaction. Both layers are required.
+		 * Uniqueness lives in its own table (see below), not here: a cancelled booking keeps its row
+		 * for history but must stop holding the slot, and a UNIQUE index on this table would keep
+		 * the slot blocked forever.
 		 *
 		 * block_start/block_end are the appointment widened by the service buffers. Conflict checks
-		 * compare those, so a 15-minute clean-up after a 10:00 appointment really blocks 10:15.
+		 * compare those, so a 15-minute clean-up after a 10:00 appointment blocks until 11:00.
 		 */
 		$sql[] = "CREATE TABLE {$bookings} (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
@@ -152,11 +238,28 @@ final class WPB_Schema {
   created_at datetime NOT NULL,
   updated_at datetime NOT NULL,
   PRIMARY KEY  (id),
-  UNIQUE KEY slot (resource_id,start_at),
   KEY period (resource_id,block_start,block_end),
   KEY status (status),
   KEY customer_email (customer_email),
   KEY token (token)
+) {$charset_collate};";
+
+		/*
+		 * The slot lock is the last line of defence against double booking, and it is a separate
+		 * table on purpose. The UNIQUE index makes two concurrent inserts for the same slot fail at
+		 * the database level even when both PHP processes passed the application check. Holding
+		 * the lock in its own row means cancelling a booking deletes the lock and frees the slot,
+		 * while the booking row itself stays as history.
+		 */
+		$sql[] = "CREATE TABLE {$locks} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  resource_id bigint(20) unsigned NOT NULL,
+  start_at datetime NOT NULL,
+  booking_id bigint(20) unsigned NOT NULL,
+  created_at datetime NOT NULL,
+  PRIMARY KEY  (id),
+  UNIQUE KEY slot (resource_id,start_at),
+  KEY booking (booking_id)
 ) {$charset_collate};";
 
 		$sql[] = "CREATE TABLE {$events} (

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
+         bootstrap="bootstrap.php"
+         colors="false"
+         cacheResult="false">
+    <testsuites>
+        <testsuite name="wp-booking">
+            <!--
+                PHPUnit 11 only loads a file whose basename is the test class name. The suite
+                files are `test-*.php` by mandate, so their methods are traits composed into
+                this class (see TestCase.php).
+            -->
+            <file>TestCase.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>

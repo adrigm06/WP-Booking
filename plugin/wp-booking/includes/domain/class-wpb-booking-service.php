@@ -98,20 +98,44 @@ final class WPB_Booking_Service {
 			return $data;
 		}
 
-		$conflict = $this->check_window( $data['resource_id'], $data['block_start'], $data['block_end'], 0 );
-
-		if ( $conflict ) {
-			return $conflict;
-		}
-
 		$data['token'] = $data['token'] ? $data['token'] : bin2hex( random_bytes( 20 ) );
 
 		$result = WPB_DB::transaction(
 			function () use ( $data, $actor ) {
+				/*
+				 * The conflict check MUST run inside the transaction, after the resource is locked.
+				 * Run before it, two overlapping requests both pass the check and both insert: the
+				 * UNIQUE lock only stops the exact same instant, not 10:00 and 10:15 over a 45 minute
+				 * appointment. Locking the resource row here serialises every writer for that resource
+				 * (InnoDB row lock; the SQLite drop-in serialises writers with BEGIN IMMEDIATE), so the
+				 * second transaction sees the first booking when it checks.
+				 */
+				$this->bookings->lock_resource( $data['resource_id'] );
+
+				$conflict = $this->check_window( $data['resource_id'], $data['block_start'], $data['block_end'], 0 );
+
+				if ( $conflict ) {
+					return $conflict;
+				}
+
 				$id = $this->bookings->insert( $data );
 
 				if ( is_wp_error( $id ) ) {
 					return $id;
+				}
+
+				/*
+				 * A booking that holds its slot must own the lock row. When the unique index rejects
+				 * this insert, another request won the race a millisecond earlier: the transaction is
+				 * rolled back and the caller sees a conflict, not a booking.
+				 */
+				if ( in_array( $data['status'], WPB_Booking_Repository::blocking_statuses(), true )
+					&& ! $this->bookings->acquire_slot( $data['resource_id'], $data['start_at'], $id ) ) {
+					return new WP_Error(
+						'wpb_slot_taken',
+						__( 'That slot was booked a moment ago. Please choose another one.', 'wp-booking' ),
+						array( 'status' => 409 )
+					);
 				}
 
 				$this->bookings->add_event(
@@ -182,7 +206,26 @@ final class WPB_Booking_Service {
 			);
 		}
 
-		$updated = $this->bookings->update( $booking_id, array( 'status' => $status ) );
+		$updated = WPB_DB::transaction(
+			function () use ( $booking_id, $status ) {
+				$updated = $this->bookings->update( $booking_id, array( 'status' => $status ) );
+
+				if ( is_wp_error( $updated ) ) {
+					return $updated;
+				}
+
+				/*
+				 * Releasing the lock is part of the same unit of work as the status change. Outside a
+				 * transaction a crash between the two would leave the slot blocked forever by a booking
+				 * that no longer holds it.
+				 */
+				if ( ! in_array( $status, WPB_Booking_Repository::blocking_statuses(), true ) ) {
+					$this->bookings->release_slot( $booking_id );
+				}
+
+				return true;
+			}
+		);
 
 		if ( is_wp_error( $updated ) ) {
 			return $updated;
@@ -231,16 +274,41 @@ final class WPB_Booking_Service {
 			return $data;
 		}
 
-		$conflict = $this->check_window( $data['resource_id'], $data['block_start'], $data['block_end'], $booking_id );
+		$blocking = in_array( $booking['status'], WPB_Booking_Repository::blocking_statuses(), true );
 
-		if ( $conflict ) {
-			return $conflict;
-		}
+		$updated = WPB_DB::transaction(
+			function () use ( $booking_id, $data, $blocking ) {
+				$this->bookings->lock_resource( $data['resource_id'] );
 
-		$updated = $this->bookings->update( $booking_id, $data );
+				$conflict = $this->check_window( $data['resource_id'], $data['block_start'], $data['block_end'], $booking_id );
+
+				if ( $conflict ) {
+					return $conflict;
+				}
+
+				$updated = $this->bookings->update( $booking_id, $data );
+
+				if ( is_wp_error( $updated ) ) {
+					return $updated;
+				}
+
+				// The lock follows the booking: free the old instant, claim the new one.
+				$this->bookings->release_slot( $booking_id );
+
+				if ( $blocking && ! $this->bookings->acquire_slot( $data['resource_id'], $data['start_at'], $booking_id ) ) {
+					return new WP_Error(
+						'wpb_slot_taken',
+						__( 'That slot was booked a moment ago. Please choose another one.', 'wp-booking' ),
+						array( 'status' => 409 )
+					);
+				}
+
+				return true;
+			}
+		);
 
 		if ( is_wp_error( $updated ) ) {
-			return $updated;
+			return $this->translate_db_error( $updated );
 		}
 
 		$this->bookings->add_event(
@@ -276,7 +344,19 @@ final class WPB_Booking_Service {
 			return false;
 		}
 
-		$deleted = $this->bookings->delete( $booking_id );
+		$deleted = WPB_DB::transaction(
+			function () use ( $booking_id ) {
+				// The lock is released only when the row is really gone, otherwise a failed delete
+				// would free a slot that is still booked.
+				$deleted = $this->bookings->delete( $booking_id );
+
+				if ( $deleted ) {
+					$this->bookings->release_slot( $booking_id );
+				}
+
+				return $deleted;
+			}
+		);
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$wpdb->delete( WPB_Schema::table( 'booking_events' ), array( 'booking_id' => (int) $booking_id ), array( '%d' ) );

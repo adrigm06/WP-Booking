@@ -104,9 +104,10 @@ final class WPB_Booking_Repository extends WPB_Repository {
 
 		$sql .= ' ORDER BY block_start ASC';
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- table and IN list are code.
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQL.NotPrepared -- table and IN list are code; $sql is prepared here.
 		$sql = $wpdb->prepare( $sql, $args );
 
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $sql is prepared on the call above.
 		return $wpdb->get_results( $sql, ARRAY_A );
 	}
 
@@ -147,7 +148,8 @@ final class WPB_Booking_Repository extends WPB_Repository {
 		$where_sql = implode( ' AND ', $where );
 
 		$count_sql = "SELECT COUNT(*) FROM {$table} b WHERE {$where_sql}";
-		$total     = (int) $wpdb->get_var( $params ? $wpdb->prepare( $count_sql, $params ) : $count_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- table is code; prepare() runs when filters exist, no placeholders otherwise.
+		$total     = (int) $wpdb->get_var( $params ? $wpdb->prepare( $count_sql, $params ) : $count_sql );
 
 		$list_sql = "SELECT b.*, s.name AS service_name, r.name AS resource_name
 			FROM {$table} b
@@ -161,7 +163,7 @@ final class WPB_Booking_Repository extends WPB_Repository {
 		$list_params[] = $per_page;
 		$list_params[] = $offset;
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- table names are code; $list_sql is prepared here.
 		$items = $wpdb->get_results( $wpdb->prepare( $list_sql, $list_params ), ARRAY_A );
 
 		return array(
@@ -199,7 +201,7 @@ final class WPB_Booking_Repository extends WPB_Repository {
 
 		$sql .= ' ORDER BY b.start_at ASC';
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- table names are code; $sql is prepared here.
 		return $wpdb->get_results( $wpdb->prepare( $sql, $params ), ARRAY_A );
 	}
 
@@ -248,6 +250,85 @@ final class WPB_Booking_Repository extends WPB_Repository {
 		}
 
 		return $counts;
+	}
+
+	/**
+	 * Serialise writers for one resource.
+	 *
+	 * The overlap check is a read followed by a write. Without a lock between them, two requests
+	 * can both read "free" and both write, which is the classic time-of-check/time-of-use race.
+	 * Taking the resource row FOR UPDATE makes the second transaction wait until the first commits
+	 * and then re-read the bookings table, so it sees the booking it would have duplicated.
+	 *
+	 * On SQLite the statement is skipped: the driver opens every transaction with BEGIN IMMEDIATE,
+	 * which already excludes concurrent writers, and "FOR UPDATE" is not part of its grammar.
+	 *
+	 * @param int $resource_id Resource id.
+	 * @return bool True when the resource is locked or the engine serialises by itself.
+	 */
+	public function lock_resource( $resource_id ) {
+		global $wpdb;
+
+		if ( defined( 'DB_ENGINE' ) && 'sqlite' === DB_ENGINE ) {
+			return true;
+		}
+
+		$resources = WPB_Schema::table( 'resources' );
+
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is code.
+		$locked = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$resources} WHERE id = %d FOR UPDATE", (int) $resource_id ) );
+
+		// A missing row means the resource was deleted under us; the caller's insert will fail.
+		return null !== $locked;
+	}
+
+	/**
+	 * Take the database-level lock for a slot.
+	 *
+	 * Returns false when the unique index rejects the insert, which means another request took the
+	 * slot between our application check and this write. That is the race the check cannot win.
+	 *
+	 * @param int    $resource_id Resource id.
+	 * @param string $start_at    UTC start.
+	 * @param int    $booking_id  Booking that owns the lock.
+	 * @return bool
+	 */
+	public function acquire_slot( $resource_id, $start_at, $booking_id ) {
+		global $wpdb;
+
+		$table = WPB_Schema::table( 'slot_locks' );
+
+		$inserted = $wpdb->insert(
+			$table,
+			array(
+				'resource_id' => (int) $resource_id,
+				'start_at'    => $start_at,
+				'booking_id'  => (int) $booking_id,
+				'created_at'  => $this->now(),
+			),
+			array( '%d', '%s', '%d', '%s' )
+		);
+
+		return (bool) $inserted;
+	}
+
+	/**
+	 * Release the lock held by a booking.
+	 *
+	 * Called whenever a booking stops holding its slot (cancel, complete, no-show, delete), which is
+	 * what lets the same time be booked again later.
+	 *
+	 * @param int $booking_id Booking id.
+	 * @return void
+	 */
+	public function release_slot( $booking_id ) {
+		global $wpdb;
+
+		$wpdb->delete(
+			WPB_Schema::table( 'slot_locks' ),
+			array( 'booking_id' => (int) $booking_id ),
+			array( '%d' )
+		);
 	}
 
 	/**

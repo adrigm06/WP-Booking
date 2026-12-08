@@ -64,15 +64,52 @@ Then extract `php.zip` into `php/`, extract the WordPress ZIP to `wp/`, extract 
 `wp/wp-content/db.php`, and run `wp core install`. See `odd/tasks/wp-booking.md` for the verified
 sequence.
 
-## Package the plugin
-
-```
-cd plugin && zip -r ../wp-booking.zip wp-booking -x "wp-booking/node_modules/*"
-```
-
-The ZIP is the deliverable: Plugins › Add New › Upload Plugin in any WordPress 6.5+ / PHP 7.4+ site.
-
 ## Current state
 
-Version 0.1.0: bootstrap only (requirement guards, activation, i18n, uninstall). Bookings,
-calendar, REST API and notifications are tracked in `odd/tasks/wp-booking.md`.
+Version 1.0.0: the whole plugin described in `odd/tasks/wp-booking.md` is implemented — custom
+admin panel (Dashboard, Bookings, Calendar, Services, Resources, Settings), own tables with
+schema upgrades, UTC storage displayed in the site timezone, double-booking protection with a slot
+lock, the `wp-booking/v1` REST API, a notification queue with retries and reminders, the customer
+portal by token, optional Stripe deposits with signed webhooks, iCal feeds, outgoing webhooks and
+the metrics dashboard.
+
+`php -l` is clean, the test suite is green and Plugin Check reports no errors. The remaining
+findings are warnings: direct `$wpdb` queries and interpolated table names (the plugin owns its
+tables and reads them without caching), nonce-verification and input-sanitization warnings in the
+admin views and the portal, a `load_plugin_textdomain()` recommendation, and the restricted `wp`
+term in the plugin name and slug.
+
+## Tests
+
+```
+./dev/test.sh
+```
+
+Runs the PHPUnit suite in `plugin/tests/` against the local WordPress install. It covers the
+booking rules and the state machine, the availability engine, timezone and DST handling, REST
+permissions and response codes, the Stripe webhook signature check and the customer portal
+tokens. A single rule can be selected with `./dev/test.sh --filter <name>`.
+
+Current result: **40 tests, 301 assertions, all passing** (PHPUnit 11.5.58, PHP 8.4.28).
+
+## Quality gate
+
+```
+./dev/wp.sh plugin check wp-booking --format=json --exclude-directories=bin,dist
+```
+
+It prints one JSON array per file, one entry per finding with `line`, `column`, `type` (`ERROR` or
+`WARNING`), `code` and `message`; the gate passes when no entry has `"type":"ERROR"`. `bin/` and
+`dist/` are excluded because they hold the build tooling and the built ZIP inside the plugin
+folder and are never shipped — the packaging script below leaves them out of the archive.
+
+## Release
+
+```
+./plugin/wp-booking/bin/build-zip.sh
+```
+
+Reads the `Version:` header, lints every file that will ship and writes
+`plugin/wp-booking/dist/wp-booking-<version>.zip`. The archive has a single top-level
+`wp-booking/` folder, so it is uploaded as-is through Plugins › Add New › Upload Plugin; `bin/`,
+`dist/`, `tests/`, `node_modules/`, VCS metadata and stray ZIPs are not included.

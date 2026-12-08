@@ -68,12 +68,14 @@ abstract class WPB_Repository {
 		if ( '' === $status ) {
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is code, not input.
 			$sql = "SELECT * FROM {$table} ORDER BY name {$order}";
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- no placeholders to prepare: table is code-owned and $order is whitelisted.
 			return $wpdb->get_results( $sql, ARRAY_A );
 		}
 
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is code, not input.
 		$sql = $wpdb->prepare( "SELECT * FROM {$table} WHERE status = %s ORDER BY name {$order}", $status );
 
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $sql is prepared on the call above.
 		return $wpdb->get_results( $sql, ARRAY_A );
 	}
 
