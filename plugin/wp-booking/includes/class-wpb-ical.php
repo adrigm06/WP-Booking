@@ -15,8 +15,10 @@ defined( 'ABSPATH' ) || exit;
  * covers a fixed window (30 days back, 180 forward) instead of the whole table: a calendar client
  * re-downloads the feed on every refresh, so its size is the site's problem.
  *
- * Nothing here is authenticated. The URL leaks appointment times to whoever holds it, which is
- * why it exposes no customer contact details and no portal token.
+ * The only credential is a signed key in the URL. It keeps the feed usable from a calendar client,
+ * which cannot log in, while an address somebody made up from the resource id gets a 404. Even with
+ * the key, the feed publishes appointment times and the service name only: no customer name, no
+ * contact details and no portal token.
  */
 final class WPB_iCal {
 
@@ -24,6 +26,11 @@ final class WPB_iCal {
 	 * Query var carrying the resource id.
 	 */
 	const QUERY_VAR = 'wpb_ical_resource';
+
+	/**
+	 * Query parameter carrying the signed key.
+	 */
+	const KEY_PARAM = 'key';
 
 	/**
 	 * Days before today included in the feed.
@@ -115,7 +122,11 @@ final class WPB_iCal {
 
 		$resource_id = absint( $raw );
 
-		if ( ! $resource_id ) {
+		/*
+		 * A missing or wrong key is answered exactly like a resource nobody owns: the caller learns
+		 * nothing, so the signature cannot be discovered by asking for feed after feed.
+		 */
+		if ( ! $resource_id || ! $this->has_valid_key( $resource_id ) ) {
 			$this->not_found();
 		}
 
@@ -140,8 +151,9 @@ final class WPB_iCal {
 	/**
 	 * Public URL of a resource feed.
 	 *
-	 * Falls back to the query var form on sites that keep plain permalinks, so a subscription
-	 * keeps working whatever the permalink setting is.
+	 * The URL carries the signature that authorises it, so the address cannot be derived from the
+	 * resource id alone. Falls back to the query var form on sites that keep plain permalinks, so a
+	 * subscription keeps working whatever the permalink setting is.
 	 *
 	 * @param int $resource_id Resource id.
 	 * @return string Empty string when the id is not a positive integer.
@@ -153,11 +165,53 @@ final class WPB_iCal {
 			return '';
 		}
 
+		$key = self::signature( $resource_id );
+
 		if ( get_option( 'permalink_structure' ) ) {
-			return home_url( user_trailingslashit( 'wpb-ical/' . $resource_id ) );
+			return add_query_arg( self::KEY_PARAM, $key, home_url( user_trailingslashit( 'wpb-ical/' . $resource_id ) ) );
 		}
 
-		return add_query_arg( self::QUERY_VAR, $resource_id, home_url( '/' ) );
+		return add_query_arg(
+			array(
+				self::QUERY_VAR => $resource_id,
+				self::KEY_PARAM => $key,
+			),
+			home_url( '/' )
+		);
+	}
+
+	/**
+	 * Signature that authorises a resource feed.
+	 *
+	 * Keyed with the site's auth salt, so it cannot be recomputed without the database and changes
+	 * when the salt does. Only the first 32 hex characters are kept: enough to make guessing
+	 * hopeless, short enough to stay readable when somebody types the URL into a calendar client.
+	 *
+	 * @param int $resource_id Resource id.
+	 * @return string
+	 */
+	private static function signature( $resource_id ) {
+		return substr( hash_hmac( 'sha256', 'wpb-ical-' . $resource_id, wp_salt( 'auth' ) ), 0, 32 );
+	}
+
+	/**
+	 * Whether the current request carries the signature of this resource.
+	 *
+	 * hash_equals() compares in constant time, so a wrong key cannot be narrowed down by timing a
+	 * series of guesses.
+	 *
+	 * @param int $resource_id Resource id.
+	 * @return bool
+	 */
+	private function has_valid_key( $resource_id ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the signed key is the credential, not a nonce.
+		$key = isset( $_GET[ self::KEY_PARAM ] ) ? sanitize_text_field( wp_unslash( $_GET[ self::KEY_PARAM ] ) ) : '';
+
+		if ( '' === $key ) {
+			return false;
+		}
+
+		return hash_equals( self::signature( $resource_id ), $key );
 	}
 
 	/**
@@ -217,8 +271,12 @@ final class WPB_iCal {
 
 			$booking_id   = isset( $row['id'] ) ? absint( $row['id'] ) : 0;
 			$service_name = isset( $row['service_name'] ) ? trim( (string) $row['service_name'] ) : '';
-			$customer     = isset( $row['customer_name'] ) ? trim( (string) $row['customer_name'] ) : '';
-			$summary      = trim( trim( $service_name ) . ' - ' . trim( $customer ), ' -' );
+
+			/*
+			 * The customer name is deliberately left out: the feed is reachable by anyone holding the
+			 * URL, so who the appointment belongs to is not the subscriber's business.
+			 */
+			$summary = $service_name;
 
 			if ( '' === $summary ) {
 				$summary = __( 'Appointment', 'wp-booking' );

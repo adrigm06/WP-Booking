@@ -50,7 +50,7 @@ your own database.
 
 = Calendars and integrations (optional) =
 
-* Read-only iCal feed per resource at `/wpb-ical/<resource-id>/` for Outlook, Google Calendar or Apple Calendar; it exposes appointment times but no customer contact details.
+* Read-only iCal feed per resource at `/wpb-ical/<resource-id>/?key=<signature>` for Outlook, Google Calendar or Apple Calendar. The key is derived from the site secret, so the URL cannot be guessed by walking resource ids; the feed publishes appointment times and the service name, never customer details.
 * Outgoing webhook on create, status change, reschedule and delete, sent without blocking the request so a slow endpoint cannot fail a booking.
 
 = Metrics =

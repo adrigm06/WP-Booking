@@ -27,12 +27,18 @@ foreach ( $options as $option_name ) {
 	delete_option( $option_name );
 }
 
-// Bookings, services and resources live in custom tables (created from 0.2.0 onwards).
+// Bookings, services, resources, the audit trail, the opening hours, the date exceptions, the
+// notification queue and the slot locks live in custom tables (created from 0.2.0 onwards).
 // Dropping them here is deliberate: the user asked to delete the plugin, not to keep a copy.
 $tables = array(
 	'wpb_bookings',
 	'wpb_services',
 	'wpb_resources',
+	'wpb_booking_events',
+	'wpb_schedules',
+	'wpb_exceptions',
+	'wpb_notifications',
+	'wpb_slot_locks',
 );
 
 foreach ( $tables as $table ) {

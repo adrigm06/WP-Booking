@@ -50,6 +50,8 @@ final class WPB_Admin_Actions {
 	public function save_service() {
 		$this->guard();
 
+		check_admin_referer( 'wpb_save_service' );
+
 		$id    = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
 		$repo  = new WPB_Service_Repository();
 		$input = isset( $_POST['wpb_service'] ) ? (array) wp_unslash( $_POST['wpb_service'] ) : array();
@@ -101,6 +103,8 @@ final class WPB_Admin_Actions {
 	 */
 	public function save_resource() {
 		$this->guard();
+
+		check_admin_referer( 'wpb_save_resource' );
 
 		$id    = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
 		$repo  = new WPB_Resource_Repository();
@@ -173,6 +177,8 @@ final class WPB_Admin_Actions {
 	 */
 	public function save_booking() {
 		$this->guard();
+
+		check_admin_referer( 'wpb_save_booking' );
 
 		$input = isset( $_POST['wpb_booking'] ) ? (array) wp_unslash( $_POST['wpb_booking'] ) : array();
 		$actor = wp_get_current_user()->user_login;

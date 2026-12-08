@@ -47,7 +47,8 @@ queda en la base de datos del sitio, sin depender de una plataforma externa.
 
 **Integraciones y datos**
 - API REST `wp-booking/v1` para servicios, recursos, disponibilidad, calendario y reservas.
-- Feed iCal de solo lectura por recurso, para Outlook, Google Calendar o Apple Calendar.
+- Feed iCal de solo lectura por recurso, con URL firmada, para Outlook, Google Calendar o Apple
+  Calendar.
 - Webhook saliente en los eventos de la reserva: creación, cambio de estado, reprogramación y
   borrado.
 - Métricas de ocupación, ingresos, no presentados y cancelaciones por periodo.
@@ -143,9 +144,9 @@ se interpola entrada del usuario en SQL.
 hexadecimales, y el enlace de gestión solo permite ver y modificar esa reserva. El token no
 caduca; si un enlace se filtra, la forma de anularlo es cancelar la reserva.
 
-**Calendario iCal.** El feed de un recurso es público para quien conozca su URL, que se deriva del
-identificador del recurso. Incluye el servicio, la fecha y el nombre del cliente; no incluye
-correo ni teléfono.
+**Calendario iCal.** El feed de un recurso se sirve en una URL firmada con una clave derivada del
+secreto del sitio, así que no se puede adivinar enumerando identificadores. Publica el servicio y
+la hora de cada cita, nunca el nombre ni los datos de contacto del cliente.
 
 **HTTPS.** El portal y el panel manejan datos personales: el sitio debe servirse por HTTPS.
 
@@ -169,8 +170,8 @@ calidad.
   pasarela simulada en local, no contra Stripe en producción.
 - La verificación se ha hecho sobre SQLite, la base de datos del entorno local. La ruta de
   producción es MySQL o MariaDB y no se ejercita en este repositorio.
-- El feed iCal no está protegido por token: usa una URL derivada del identificador del recurso y
-  muestra el nombre del cliente.
+- El enlace del portal no caduca: si una reserva se comparte por error, la forma de anularlo es
+  cancelar la cita (el portal deja de mostrarla).
 - El nombre "WP Booking" no es aceptable para WordPress.org, porque el prefijo "WP" está
   reservado. El plugin está pensado para uso privado o corporativo.
 - No hay formulario público de reserva en esta versión: las citas se crean desde el panel o a
