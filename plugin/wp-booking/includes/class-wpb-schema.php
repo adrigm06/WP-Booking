@@ -20,7 +20,7 @@ final class WPB_Schema {
 	/**
 	 * Current schema version. Bump whenever a table definition changes.
 	 */
-	const VERSION = '1.3.0';
+	const VERSION = '1.4.0';
 
 	/**
 	 * Option holding the installed schema version.
@@ -90,6 +90,7 @@ final class WPB_Schema {
 		$events          = self::table( 'booking_events' );
 		$schedules       = self::table( 'schedules' );
 		$exceptions      = self::table( 'exceptions' );
+		$notifications   = self::table( 'notifications' );
 
 		$sql = array();
 
@@ -193,6 +194,27 @@ final class WPB_Schema {
   note varchar(191) NULL,
   PRIMARY KEY  (id),
   UNIQUE KEY resource_date (resource_id,exception_date)
+) {$charset_collate};";
+
+		/*
+		 * Outgoing messages are rows before they are emails. A queue is what makes delivery
+		 * observable and retryable: wp_mail() returns true for "handed to PHP", not for
+		 * "delivered", and a reminder that fails silently is worse than one that is late.
+		 */
+		$sql[] = "CREATE TABLE {$notifications} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  booking_id bigint(20) unsigned NOT NULL,
+  type varchar(40) NOT NULL,
+  recipient varchar(191) NOT NULL,
+  status varchar(20) NOT NULL DEFAULT 'pending',
+  attempts smallint(5) unsigned NOT NULL DEFAULT 0,
+  scheduled_at datetime NOT NULL,
+  sent_at datetime NULL,
+  last_error text NULL,
+  created_at datetime NOT NULL,
+  PRIMARY KEY  (id),
+  KEY due (status,scheduled_at),
+  KEY booking (booking_id)
 ) {$charset_collate};";
 
 		return $sql;

@@ -42,8 +42,25 @@ final class WPB_Service_Repository extends WPB_Repository {
 	}
 
 	/**
-	 * Validate and normalise service input.
+	 * Bookings that reference this service.
 	 *
+	 * Deleting a service that bookings point at would leave them with a dangling id and no name
+	 * in the admin list, so the count is the answer to "may this be deleted?".
+	 *
+	 * @param int $service_id Service id.
+	 * @return int
+	 */
+	public function booking_count( $service_id ) {
+		global $wpdb;
+
+		$bookings = WPB_Schema::table( 'bookings' );
+
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is code.
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$bookings} WHERE service_id = %d", (int) $service_id ) );
+	}
+
+	/**
+	 * Validate and normalise service input.
 	 * @param array<string,mixed> $input Raw input.
 	 * @return array<string,mixed>|WP_Error
 	 */
