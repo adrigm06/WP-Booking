@@ -1,0 +1,55 @@
+<?php
+/**
+ * Plugin orchestrator.
+ *
+ * @package WP_Booking
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Wires the plugin services into the WordPress hook system.
+ *
+ * Every subsystem (admin, REST, availability, notifications) is registered from here, so the
+ * main plugin file stays a thin bootstrap and each feature has exactly one entry point.
+ */
+final class WPB_Plugin {
+
+	/**
+	 * Singleton instance.
+	 *
+	 * @var WPB_Plugin|null
+	 */
+	private static $instance = null;
+
+	/**
+	 * Get the shared instance.
+	 *
+	 * @return WPB_Plugin
+	 */
+	public static function instance() {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+
+		return self::$instance;
+	}
+
+	/**
+	 * Register hooks. Called once, on every request.
+	 *
+	 * @return void
+	 */
+	public function boot() {
+		add_action( 'init', array( $this, 'load_textdomain' ) );
+	}
+
+	/**
+	 * Load the plugin translations.
+	 *
+	 * @return void
+	 */
+	public function load_textdomain() {
+		load_plugin_textdomain( 'wp-booking', false, dirname( WPB_BASENAME ) . '/languages' );
+	}
+}
